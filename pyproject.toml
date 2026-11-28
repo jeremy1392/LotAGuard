@@ -41,6 +41,11 @@ classifiers = [
 ]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/jeremy1392/LotAGuard"
+Repository = "https://github.com/jeremy1392/LotAGuard"
+Issues = "https://github.com/jeremy1392/LotAGuard/issues"
+
 [project.optional-dependencies]
 dev = ["pytest>=7.4"]
 

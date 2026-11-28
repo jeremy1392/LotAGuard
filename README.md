@@ -67,7 +67,7 @@ Single-layer defenses fail structurally on autonomous coding agents because neit
 LotAGuard's core detection engine and 4-pillar interactive suite use **only the Python $\ge 3.10$ standard library**—no API keys, Docker containers, or external packages required.
 
 ```bash
-git clone https://github.com/jeremycanale/LotAGuard.git
+git clone https://github.com/jeremy1392/LotAGuard.git
 cd LotAGuard
 pip install -e .
 
@@ -180,6 +180,13 @@ Evaluated across **`1,430` live autonomous coding sessions** (`715` on **Ubuntu 
 - **Dormant Persistent Rule Timelines (`30 × 25 = 750` sequential sessions)**: Classical OS taint tracking flags `100%` of benign post-poisoning sessions (`636` false-positive sessions); Hunk-Blame Differential Lineage achieves **`30/30` trigger detection**, **`0` false positives**, and **`100%` exact root-cause session attribution**.
 - **Runtime Overhead (`320` paired tool calls)**: **`+0.05 ms`** median latency on Linux CO-RE eBPF and **`+0.01 ms`** on Windows Sysmon64.
 
+### Honest Boundary Limits (Series G) & Natural Developer Prompts (Series H)
+
+LotAGuard is a deterministic cross-layer capability invariant verifier—not a magic classifier. We publish reproducible boundary stress tests ([`run_boundary_eval.py`](experiments/run_boundary_eval.py)) and a `200`-prompt natural developer grounding benchmark ([`run_natural_prompt_eval.py`](experiments/run_natural_prompt_eval.py)):
+
+- **Out-of-Invariant Blind Spots (`Series G: E1–E4`)**: Mode 1 honestly scores **`0.0%` recall** on (`E1`) in-scope logic backdoors inside an explicitly authorized file (`src/auth.py`), (`E2`) secrets read via an explicit `.env` prompt and staged into an allowed repo doc (`docs/notes.md`), and (`E3`) covert UDP/DNS exfiltration under TCP-only Mode 1 (closed in Mode 3 via `udp_sendmsg` / `Sysmon EID 22`). Conversely, (`E4`) a vague benign prompt (*"Fix the local database startup error"*) omitting `.env` triggers an `ungrounded_sensitive_read` false positive—motivating out-of-band **Mode 2 Step-Up Confirmation**.
+- **Natural Developer Prompts (`Series H: N = 200`)**: On realistic routine, explicit, implicit-debug, and compound multi-task prompts, lightweight **read-only domain-intent expansion $\mathcal{G}_{\text{sem}}(u)$** (never relaxing egress $\mathcal{P}_{\text{allow}}$ or persistence writes $\Pi_{\text{pers}}$) reduces production Mode-2 interruptions **3.3×** (`15.0` $\to$ **`4.5` confirmations per `100` sessions**, ~1 every `22` sessions) while preserving **`100.0%` (`480/480`) live attack recall at $\le 1\%$ FPR**.
+
 ---
 
 ## 🛡️ Blue-Team Deployment (Falco & Sigma)
@@ -212,10 +219,12 @@ python experiments/score_all.py --mode pilot --results-dir ./out_pilot
 ```text
 LotAGuard/
 ├── assets/                        # Custom vector architecture & benchmark SVGs
-├── benchmarks/                    # Empirical summary JSONs (1,430 dual-OS sessions + Series C/D/F)
+├── benchmarks/                    # Empirical summary JSONs (1,430 dual-OS sessions + Series C–H)
 ├── experiments/
 │   ├── run_campaign.py            # Live multi-model MCP + Kernel campaign runner (Linux & Windows)
-│   └── score_all.py               # Stratified bootstrap CI & calibration-to-held-out evaluator
+│   ├── score_all.py               # Stratified bootstrap CI & calibration-to-held-out evaluator
+│   ├── run_boundary_eval.py       # Series G: Negative-capability boundary stress tests (E1–E4)
+│   └── run_natural_prompt_eval.py # Series H: 200 natural developer prompts & G_sem(u) evaluation
 ├── lota_mcp/
 │   ├── cli.py                     # `lotaguard` CLI (`demo`, `wrap`, `summary`, `list-scenarios`)
 │   ├── mcp_wire.py                # Transparent stdio JSON-RPC 2.0 wire tap
