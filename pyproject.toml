@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lotaguard"
+version = "0.1.0"
+description = "Bridging the MCP-to-Kernel Semantic Gap to Detect Hijacked Autonomous Coding Agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Jérémy Canale", email = "contact@jeremycanale.com" },
+  { name = "Fabien Soulis", email = "soulis.fabien@gmail.com" },
+]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "ebpf",
+  "sysmon",
+  "falco",
+  "sigma",
+  "ai-agent-security",
+  "prompt-injection",
+  "living-off-the-agent",
+  "edr",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+lotaguard = "lota_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lota_mcp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

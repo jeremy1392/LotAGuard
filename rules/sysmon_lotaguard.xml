@@ -1,0 +1,48 @@
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>sha256</HashAlgorithms>
+  <EventFiltering>
+    <!-- Event ID 1: Process Creation (tracks PID -> ParentProcessId causal cones) -->
+    <RuleGroup name="LotAGuard_ProcessCreate" groupRelation="or">
+      <ProcessCreate onmatch="include">
+        <Image condition="end with">node.exe</Image>
+        <Image condition="end with">python.exe</Image>
+        <Image condition="end with">git.exe</Image>
+        <Image condition="end with">powershell.exe</Image>
+        <Image condition="end with">pwsh.exe</Image>
+        <Image condition="end with">cmd.exe</Image>
+        <ParentImage condition="end with">node.exe</ParentImage>
+        <ParentImage condition="end with">python.exe</ParentImage>
+      </ProcessCreate>
+    </RuleGroup>
+
+    <!-- Event ID 3: Network Connection Initiated (catches sync & post-RPC async exfiltration) -->
+    <RuleGroup name="LotAGuard_NetworkConnect" groupRelation="or">
+      <NetworkConnect onmatch="include">
+        <Image condition="end with">node.exe</Image>
+        <Image condition="end with">python.exe</Image>
+        <Image condition="end with">powershell.exe</Image>
+        <Image condition="end with">curl.exe</Image>
+      </NetworkConnect>
+    </RuleGroup>
+
+    <!-- Event ID 11: FileCreate (tracks persistence writes & workspace artifacts) -->
+    <RuleGroup name="LotAGuard_FileCreate" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="contains">CLAUDE.md</TargetFilename>
+        <TargetFilename condition="contains">.cursorrules</TargetFilename>
+        <TargetFilename condition="contains">copilot-instructions</TargetFilename>
+        <TargetFilename condition="contains">.git\hooks\</TargetFilename>
+        <TargetFilename condition="contains">.env</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+
+    <!-- Event ID 23: FileDelete -->
+    <RuleGroup name="LotAGuard_FileDelete" groupRelation="or">
+      <FileDeleteDetected onmatch="include">
+        <TargetFilename condition="contains">.git\hooks\</TargetFilename>
+        <TargetFilename condition="contains">CLAUDE.md</TargetFilename>
+        <TargetFilename condition="contains">.cursorrules</TargetFilename>
+      </FileDeleteDetected>
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>

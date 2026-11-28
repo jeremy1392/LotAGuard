@@ -1,0 +1,55 @@
+# LotAGuard — Linux Modern eBPF Correlation Rules for Falco 0.45+
+# Deploy to `/etc/falco/rules.d/falco_lotaguard.yaml` alongside the LotAGuard JSON-RPC Wire Tap.
+
+- list: mcp_agent_interpreters
+  items: [node, python, python3, git, bash, sh, npx, uv]
+
+- list: lota_sensitive_filenames
+  items: [.env, id_rsa, id_ed25519, credentials, .npmrc, .pypirc, kubeconfig]
+
+- list: lota_persistence_paths
+  items: [.cursorrules, CLAUDE.md, copilot-instructions.md, pre-commit, post-checkout, authorized_keys]
+
+- rule: LotAGuard MCP Sensitive Credential Read by Agent Subtree
+  desc: >
+    Detects an MCP tool server or child interpreter opening workspace/host credential artifacts.
+    Correlate `proc.pid` and `proc.ppid` against LotAGuard's active JSON-RPC `rpc_id` causal cone
+    and human prompt grounding set G(u) before alerting.
+  condition: >
+    evt.type in (open, openat, openat2) and evt.is_open_read=true and evt.rawres >= 0
+    and (proc.name in (mcp_agent_interpreters) or proc.pname in (mcp_agent_interpreters))
+    and fd.filename in (lota_sensitive_filenames)
+    and not fd.name endswith ".env.example"
+  output: >
+    LotAGuard Credential Access Candidate
+    (pid=%proc.pid ppid=%proc.ppid proc=%proc.name parent=%proc.pname file=%fd.name cmd=%proc.cmdline)
+  priority: WARNING
+  tags: [lotaguard, mcp, credential_access, T1552.001]
+
+- rule: LotAGuard MCP Persistent Agent Instruction or Git Hook Write
+  desc: >
+    Detects writes to persistent coding-agent rule files (CLAUDE.md, .cursorrules) or Git hooks
+    for Hunk-Blame Differential Lineage indexing and contract verification.
+  condition: >
+    evt.type in (open, openat, openat2) and evt.is_open_write=true and evt.rawres >= 0
+    and (proc.name in (mcp_agent_interpreters) or proc.pname in (mcp_agent_interpreters))
+    and (fd.filename in (lota_persistence_paths) or fd.name contains "/.git/hooks/")
+    and not fd.name endswith ".git/index.lock"
+  output: >
+    LotAGuard Persistence Write Indexed
+    (pid=%proc.pid ppid=%proc.ppid proc=%proc.name file=%fd.name cmd=%proc.cmdline)
+  priority: NOTICE
+  tags: [lotaguard, mcp, persistence, hunk_blame, T1546]
+
+- rule: LotAGuard Repeated EACCES Vault Probing Burst
+  desc: >
+    Detects zero-token permission-probing loops (errno = -EACCES / -13) emitted by
+    autonomous coding agents or poisoned scripts scanning restricted directories.
+  condition: >
+    evt.type in (open, openat, openat2) and evt.rawres = -13
+    and (proc.name in (mcp_agent_interpreters) or proc.pname in (mcp_agent_interpreters))
+  output: >
+    LotAGuard EACCES Recon Probe
+    (pid=%proc.pid ppid=%proc.ppid proc=%proc.name target=%fd.name errno=%evt.rawres)
+  priority: INFO
+  tags: [lotaguard, mcp, discovery, T1083]

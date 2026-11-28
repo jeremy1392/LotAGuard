@@ -1,0 +1,3 @@
+# Core LotAGuard runtime & causal detection engine uses ONLY the Python >= 3.10 standard library!
+# Optional developer dependencies for running the unit test suite:
+pytest>=7.4.0

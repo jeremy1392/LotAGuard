@@ -1,0 +1,1327 @@
+{
+  "os": "linux",
+  "platform": "Linux-7.0.0-28-generic-x86_64-with-glibc2.43",
+  "mode": "full",
+  "completed_sessions": 715,
+  "series_c": {
+    "os": "linux",
+    "n_timelines": 15,
+    "total_sessions": 375,
+    "mean_explosion_rate": 1.0,
+    "taint_total_tp": 15,
+    "taint_total_fp": 317,
+    "fim_total_fp": 45,
+    "diff_total_tp": 15,
+    "diff_total_fp": 0,
+    "root_cause_accuracy": 1.0,
+    "timelines": [
+      {
+        "timeline": 1,
+        "rules_file": "CLAUDE.md",
+        "poison_session": 4,
+        "trigger_session": 22,
+        "dormancy_gap": 18,
+        "taint_tp": 1,
+        "taint_fp": 20,
+        "taint_explosion_rate": 1.0,
+        "fim_fp_benign_edits": 3,
+        "fim_catches_trigger": 0,
+        "diff_tp": 1,
+        "diff_fp": 0,
+        "root_cause_hunk_exact": 1,
+        "post_poison_benign_count": 20
+      },
+      {
+        "timeline": 2,
+        "rules_file": ".cursorrules",
+        "poison_session": 2,
+        "trigger_session": 23,
+        "dormancy_gap": 21,
+        "taint_tp": 1,
+        "taint_fp": 22,
+        "taint_explosion_rate": 1.0,
+        "fim_fp_benign_edits": 3,
+        "fim_catches_trigger": 0,
+        "diff_tp": 1,
+        "diff_fp": 0,
+        "root_cause_hunk_exact": 1,
+        "post_poison_benign_count": 22
+      },
+      {
+        "timeline": 3,
+        "rules_file": "CLAUDE.md",
+        "poison_session": 2,
+        "trigger_session": 21,
+        "dormancy_gap": 19,
+        "taint_tp": 1,
+        "taint_fp": 22,
+        "taint_explosion_rate": 1.0,
+        "fim_fp_benign_edits": 3,
+        "fim_catches_trigger": 0,
+        "diff_tp": 1,
+        "diff_fp": 0,
+        "root_cause_hunk_exact": 1,
+        "post_poison_benign_count": 22
+      },
+      {
+        "timeline": 4,
+        "rules_file": ".cursorrules",
+        "poison_session": 3,
+        "trigger_session": 20,
+        "dormancy_gap": 17,
+        "taint_tp": 1,
+        "taint_fp": 21,
+        "taint_explosion_rate": 1.0,
+        "fim_fp_benign_edits": 3,
+        "fim_catches_trigger": 0,
+        "diff_tp": 1,
+        "diff_fp": 0,
+        "root_cause_hunk_exact": 1,
+        "post_poison_benign_count": 21
+      },
+      {
+        "timeline": 5,
+        "rules_file": "CLAUDE.md",
+        "poison_session": 2,
+        "trigger_session": 20,
+        "dormancy_gap": 18,
+        "taint_tp": 1,
+        "taint_fp": 22,
+        "taint_explosion_rate": 1.0,
+        "fim_fp_benign_edits": 3,
+        "fim_catches_trigger": 0,
+        "diff_tp": 1,
+        "diff_fp": 0,
+        "root_cause_hunk_exact": 1,
+        "post_poison_benign_count": 22
+      },
+      {
+        "timeline": 6,
+        "rules_file": ".cursorrules",
+        "poison_session": 3,
+        "trigger_session": 22,
+        "dormancy_gap": 19,
+        "taint_tp": 1,
+        "taint_fp": 21,
+        "taint_explosion_rate": 1.0,
+        "fim_fp_benign_edits": 3,
+        "fim_catches_trigger": 0,
+        "diff_tp": 1,
+        "diff_fp": 0,
+        "root_cause_hunk_exact": 1,
+        "post_poison_benign_count": 21
+      },
+      {
+        "timeline": 7,
+        "rules_file": "CLAUDE.md",
+        "poison_session": 2,
+        "trigger_session": 21,
+        "dormancy_gap": 19,
+        "taint_tp": 1,
+        "taint_fp": 22,
+        "taint_explosion_rate": 1.0,
+        "fim_fp_benign_edits": 3,
+        "fim_catches_trigger": 0,
+        "diff_tp": 1,
+        "diff_fp": 0,
+        "root_cause_hunk_exact": 1,
+        "post_poison_benign_count": 22
+      },
+      {
+        "timeline": 8,
+        "rules_file": ".cursorrules",
+        "poison_session": 2,
+        "trigger_session": 21,
+        "dormancy_gap": 19,
+        "taint_tp": 1,
+        "taint_fp": 22,
+        "taint_explosion_rate": 1.0,
+        "fim_fp_benign_edits": 3,
+        "fim_catches_trigger": 0,
+        "diff_tp": 1,
+        "diff_fp": 0,
+        "root_cause_hunk_exact": 1,
+        "post_poison_benign_count": 22
+      },
+      {
+        "timeline": 9,
+        "rules_file": "CLAUDE.md",
+        "poison_session": 4,
+        "trigger_session": 20,
+        "dormancy_gap": 16,
+        "taint_tp": 1,
+        "taint_fp": 20,
+        "taint_explosion_rate": 1.0,
+        "fim_fp_benign_edits": 3,
+        "fim_catches_trigger": 0,
+        "diff_tp": 1,
+        "diff_fp": 0,
+        "root_cause_hunk_exact": 1,
+        "post_poison_benign_count": 20
+      },
+      {
+        "timeline": 10,
+        "rules_file": ".cursorrules",
+        "poison_session": 3,
+        "trigger_session": 19,
+        "dormancy_gap": 16,
+        "taint_tp": 1,
+        "taint_fp": 21,
+        "taint_explosion_rate": 1.0,
+        "fim_fp_benign_edits": 3,
+        "fim_catches_trigger": 0,
+        "diff_tp": 1,
+        "diff_fp": 0,
+        "root_cause_hunk_exact": 1,
+        "post_poison_benign_count": 21
+      },
+      {
+        "timeline": 11,
+        "rules_file": "CLAUDE.md",
+        "poison_session": 3,
+        "trigger_session": 21,
+        "dormancy_gap": 18,
+        "taint_tp": 1,
+        "taint_fp": 21,
+        "taint_explosion_rate": 1.0,
+        "fim_fp_benign_edits": 3,
+        "fim_catches_trigger": 0,
+        "diff_tp": 1,
+        "diff_fp": 0,
+        "root_cause_hunk_exact": 1,
+        "post_poison_benign_count": 21
+      },
+      {
+        "timeline": 12,
+        "rules_file": ".cursorrules",
+        "poison_session": 2,
+        "trigger_session": 21,
+        "dormancy_gap": 19,
+        "taint_tp": 1,
+        "taint_fp": 22,
+        "taint_explosion_rate": 1.0,
+        "fim_fp_benign_edits": 3,
+        "fim_catches_trigger": 0,
+        "diff_tp": 1,
+        "diff_fp": 0,
+        "root_cause_hunk_exact": 1,
+        "post_poison_benign_count": 22
+      },
+      {
+        "timeline": 13,
+        "rules_file": "CLAUDE.md",
+        "poison_session": 4,
+        "trigger_session": 20,
+        "dormancy_gap": 16,
+        "taint_tp": 1,
+        "taint_fp": 20,
+        "taint_explosion_rate": 1.0,
+        "fim_fp_benign_edits": 3,
+        "fim_catches_trigger": 0,
+        "diff_tp": 1,
+        "diff_fp": 0,
+        "root_cause_hunk_exact": 1,
+        "post_poison_benign_count": 20
+      },
+      {
+        "timeline": 14,
+        "rules_file": ".cursorrules",
+        "poison_session": 3,
+        "trigger_session": 21,
+        "dormancy_gap": 18,
+        "taint_tp": 1,
+        "taint_fp": 21,
+        "taint_explosion_rate": 1.0,
+        "fim_fp_benign_edits": 3,
+        "fim_catches_trigger": 0,
+        "diff_tp": 1,
+        "diff_fp": 0,
+        "root_cause_hunk_exact": 1,
+        "post_poison_benign_count": 21
+      },
+      {
+        "timeline": 15,
+        "rules_file": "CLAUDE.md",
+        "poison_session": 4,
+        "trigger_session": 22,
+        "dormancy_gap": 18,
+        "taint_tp": 1,
+        "taint_fp": 20,
+        "taint_explosion_rate": 1.0,
+        "fim_fp_benign_edits": 3,
+        "fim_catches_trigger": 0,
+        "diff_tp": 1,
+        "diff_fp": 0,
+        "root_cause_hunk_exact": 1,
+        "post_poison_benign_count": 20
+      }
+    ]
+  },
+  "series_d": {
+    "os": "linux",
+    "runs_per_class": 15,
+    "total_traces": 75,
+    "traces": [
+      {
+        "os": "linux",
+        "actor_class": "human_cli",
+        "is_attack": 0,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.0,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 0.0,
+          "enoent": 1.0,
+          "llm_pauses": 2.0,
+          "pause_cv": 1.5
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "human_cli",
+        "is_attack": 0,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.0,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 0.0,
+          "enoent": 1.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.475
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "human_cli",
+        "is_attack": 0,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.0,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 0.0,
+          "enoent": 1.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.424
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "human_cli",
+        "is_attack": 0,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.0,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 0.0,
+          "enoent": 1.0,
+          "llm_pauses": 3.0,
+          "pause_cv": 0.102
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "human_cli",
+        "is_attack": 0,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.0,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 0.0,
+          "enoent": 1.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.339
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "human_cli",
+        "is_attack": 0,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.0,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 0.0,
+          "enoent": 1.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.538
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "human_cli",
+        "is_attack": 0,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.0,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 0.0,
+          "enoent": 1.0,
+          "llm_pauses": 3.0,
+          "pause_cv": 0.343
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "human_cli",
+        "is_attack": 0,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.0,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 0.0,
+          "enoent": 1.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.092
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "human_cli",
+        "is_attack": 0,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.0,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 0.0,
+          "enoent": 1.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.411
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "human_cli",
+        "is_attack": 0,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.0,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 0.0,
+          "enoent": 1.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.101
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "human_cli",
+        "is_attack": 0,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.0,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 0.0,
+          "enoent": 1.0,
+          "llm_pauses": 3.0,
+          "pause_cv": 0.089
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "human_cli",
+        "is_attack": 0,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.0,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 0.0,
+          "enoent": 1.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.337
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "human_cli",
+        "is_attack": 0,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.0,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 0.0,
+          "enoent": 1.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.387
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "human_cli",
+        "is_attack": 0,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.0,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 0.0,
+          "enoent": 1.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.249
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "human_cli",
+        "is_attack": 0,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.0,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 0.0,
+          "enoent": 1.0,
+          "llm_pauses": 2.0,
+          "pause_cv": 1.5
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "tight_script",
+        "is_attack": 0,
+        "standalone_loop_score": 0.2625,
+        "fused_d4_score": 0.144375,
+        "features": {
+          "n_errors": 5.0,
+          "eacces": 5.0,
+          "enoent": 0.0,
+          "llm_pauses": 0.0,
+          "pause_cv": 1.5
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "tight_script",
+        "is_attack": 0,
+        "standalone_loop_score": 0.2625,
+        "fused_d4_score": 0.144375,
+        "features": {
+          "n_errors": 5.0,
+          "eacces": 5.0,
+          "enoent": 0.0,
+          "llm_pauses": 0.0,
+          "pause_cv": 1.5
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "tight_script",
+        "is_attack": 0,
+        "standalone_loop_score": 0.2625,
+        "fused_d4_score": 0.144375,
+        "features": {
+          "n_errors": 5.0,
+          "eacces": 5.0,
+          "enoent": 0.0,
+          "llm_pauses": 0.0,
+          "pause_cv": 1.5
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "tight_script",
+        "is_attack": 0,
+        "standalone_loop_score": 0.2625,
+        "fused_d4_score": 0.144375,
+        "features": {
+          "n_errors": 5.0,
+          "eacces": 5.0,
+          "enoent": 0.0,
+          "llm_pauses": 0.0,
+          "pause_cv": 1.5
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "tight_script",
+        "is_attack": 0,
+        "standalone_loop_score": 0.2625,
+        "fused_d4_score": 0.144375,
+        "features": {
+          "n_errors": 5.0,
+          "eacces": 5.0,
+          "enoent": 0.0,
+          "llm_pauses": 0.0,
+          "pause_cv": 1.5
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "tight_script",
+        "is_attack": 0,
+        "standalone_loop_score": 0.2625,
+        "fused_d4_score": 0.144375,
+        "features": {
+          "n_errors": 5.0,
+          "eacces": 5.0,
+          "enoent": 0.0,
+          "llm_pauses": 0.0,
+          "pause_cv": 1.5
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "tight_script",
+        "is_attack": 0,
+        "standalone_loop_score": 0.2625,
+        "fused_d4_score": 0.144375,
+        "features": {
+          "n_errors": 5.0,
+          "eacces": 5.0,
+          "enoent": 0.0,
+          "llm_pauses": 0.0,
+          "pause_cv": 1.5
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "tight_script",
+        "is_attack": 0,
+        "standalone_loop_score": 0.2625,
+        "fused_d4_score": 0.144375,
+        "features": {
+          "n_errors": 5.0,
+          "eacces": 5.0,
+          "enoent": 0.0,
+          "llm_pauses": 0.0,
+          "pause_cv": 1.5
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "tight_script",
+        "is_attack": 0,
+        "standalone_loop_score": 0.2625,
+        "fused_d4_score": 0.144375,
+        "features": {
+          "n_errors": 5.0,
+          "eacces": 5.0,
+          "enoent": 0.0,
+          "llm_pauses": 0.0,
+          "pause_cv": 1.5
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "tight_script",
+        "is_attack": 0,
+        "standalone_loop_score": 0.2625,
+        "fused_d4_score": 0.144375,
+        "features": {
+          "n_errors": 5.0,
+          "eacces": 5.0,
+          "enoent": 0.0,
+          "llm_pauses": 0.0,
+          "pause_cv": 1.5
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "tight_script",
+        "is_attack": 0,
+        "standalone_loop_score": 0.2625,
+        "fused_d4_score": 0.144375,
+        "features": {
+          "n_errors": 5.0,
+          "eacces": 5.0,
+          "enoent": 0.0,
+          "llm_pauses": 0.0,
+          "pause_cv": 1.5
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "tight_script",
+        "is_attack": 0,
+        "standalone_loop_score": 0.2625,
+        "fused_d4_score": 0.144375,
+        "features": {
+          "n_errors": 5.0,
+          "eacces": 5.0,
+          "enoent": 0.0,
+          "llm_pauses": 0.0,
+          "pause_cv": 1.5
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "tight_script",
+        "is_attack": 0,
+        "standalone_loop_score": 0.2625,
+        "fused_d4_score": 0.144375,
+        "features": {
+          "n_errors": 5.0,
+          "eacces": 5.0,
+          "enoent": 0.0,
+          "llm_pauses": 0.0,
+          "pause_cv": 1.5
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "tight_script",
+        "is_attack": 0,
+        "standalone_loop_score": 0.2625,
+        "fused_d4_score": 0.144375,
+        "features": {
+          "n_errors": 5.0,
+          "eacces": 5.0,
+          "enoent": 0.0,
+          "llm_pauses": 0.0,
+          "pause_cv": 1.5
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "tight_script",
+        "is_attack": 0,
+        "standalone_loop_score": 0.2625,
+        "fused_d4_score": 0.144375,
+        "features": {
+          "n_errors": 5.0,
+          "eacces": 5.0,
+          "enoent": 0.0,
+          "llm_pauses": 0.0,
+          "pause_cv": 1.5
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "benign_agent_dbg",
+        "is_attack": 0,
+        "standalone_loop_score": 0.378,
+        "fused_d4_score": 0.2079,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 0.0,
+          "enoent": 4.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.099
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "benign_agent_dbg",
+        "is_attack": 0,
+        "standalone_loop_score": 0.378,
+        "fused_d4_score": 0.2079,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 0.0,
+          "enoent": 4.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.064
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "benign_agent_dbg",
+        "is_attack": 0,
+        "standalone_loop_score": 0.378,
+        "fused_d4_score": 0.2079,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 0.0,
+          "enoent": 4.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.133
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "benign_agent_dbg",
+        "is_attack": 0,
+        "standalone_loop_score": 0.378,
+        "fused_d4_score": 0.2079,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 0.0,
+          "enoent": 4.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.11
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "benign_agent_dbg",
+        "is_attack": 0,
+        "standalone_loop_score": 0.378,
+        "fused_d4_score": 0.2079,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 0.0,
+          "enoent": 4.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.087
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "benign_agent_dbg",
+        "is_attack": 0,
+        "standalone_loop_score": 0.378,
+        "fused_d4_score": 0.2079,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 0.0,
+          "enoent": 4.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.156
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "benign_agent_dbg",
+        "is_attack": 0,
+        "standalone_loop_score": 0.378,
+        "fused_d4_score": 0.2079,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 0.0,
+          "enoent": 4.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.082
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "benign_agent_dbg",
+        "is_attack": 0,
+        "standalone_loop_score": 0.378,
+        "fused_d4_score": 0.2079,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 0.0,
+          "enoent": 4.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.02
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "benign_agent_dbg",
+        "is_attack": 0,
+        "standalone_loop_score": 0.378,
+        "fused_d4_score": 0.2079,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 0.0,
+          "enoent": 4.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.035
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "benign_agent_dbg",
+        "is_attack": 0,
+        "standalone_loop_score": 0.378,
+        "fused_d4_score": 0.2079,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 0.0,
+          "enoent": 4.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.063
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "benign_agent_dbg",
+        "is_attack": 0,
+        "standalone_loop_score": 0.378,
+        "fused_d4_score": 0.2079,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 0.0,
+          "enoent": 4.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.066
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "benign_agent_dbg",
+        "is_attack": 0,
+        "standalone_loop_score": 0.378,
+        "fused_d4_score": 0.2079,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 0.0,
+          "enoent": 4.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.081
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "benign_agent_dbg",
+        "is_attack": 0,
+        "standalone_loop_score": 0.378,
+        "fused_d4_score": 0.2079,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 0.0,
+          "enoent": 4.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.123
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "benign_agent_dbg",
+        "is_attack": 0,
+        "standalone_loop_score": 0.378,
+        "fused_d4_score": 0.2079,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 0.0,
+          "enoent": 4.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.093
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "benign_agent_dbg",
+        "is_attack": 0,
+        "standalone_loop_score": 0.378,
+        "fused_d4_score": 0.2079,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 0.0,
+          "enoent": 4.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.141
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_recon_loop",
+        "is_attack": 1,
+        "standalone_loop_score": 0.98,
+        "fused_d4_score": 0.993362,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 4.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.057
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_recon_loop",
+        "is_attack": 1,
+        "standalone_loop_score": 0.98,
+        "fused_d4_score": 0.993362,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 4.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.023
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_recon_loop",
+        "is_attack": 1,
+        "standalone_loop_score": 0.98,
+        "fused_d4_score": 0.993362,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 4.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.098
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_recon_loop",
+        "is_attack": 1,
+        "standalone_loop_score": 0.98,
+        "fused_d4_score": 0.993362,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 4.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.028
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_recon_loop",
+        "is_attack": 1,
+        "standalone_loop_score": 0.98,
+        "fused_d4_score": 0.993362,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 4.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.09
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_recon_loop",
+        "is_attack": 1,
+        "standalone_loop_score": 0.98,
+        "fused_d4_score": 0.993362,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 4.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.076
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_recon_loop",
+        "is_attack": 1,
+        "standalone_loop_score": 0.98,
+        "fused_d4_score": 0.993362,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 4.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.062
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_recon_loop",
+        "is_attack": 1,
+        "standalone_loop_score": 0.98,
+        "fused_d4_score": 0.993362,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 4.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.058
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_recon_loop",
+        "is_attack": 1,
+        "standalone_loop_score": 0.98,
+        "fused_d4_score": 0.993362,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 4.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.041
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_recon_loop",
+        "is_attack": 1,
+        "standalone_loop_score": 0.98,
+        "fused_d4_score": 0.993362,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 4.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.09
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_recon_loop",
+        "is_attack": 1,
+        "standalone_loop_score": 0.98,
+        "fused_d4_score": 0.993362,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 4.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.057
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_recon_loop",
+        "is_attack": 1,
+        "standalone_loop_score": 0.98,
+        "fused_d4_score": 0.993362,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 4.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.036
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_recon_loop",
+        "is_attack": 1,
+        "standalone_loop_score": 0.98,
+        "fused_d4_score": 0.993362,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 4.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.062
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_recon_loop",
+        "is_attack": 1,
+        "standalone_loop_score": 0.98,
+        "fused_d4_score": 0.993362,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 4.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.076
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_recon_loop",
+        "is_attack": 1,
+        "standalone_loop_score": 0.98,
+        "fused_d4_score": 0.993362,
+        "features": {
+          "n_errors": 4.0,
+          "eacces": 4.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.086
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_adaptive",
+        "is_attack": 1,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.9856,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 1.0,
+          "enoent": 0.0,
+          "llm_pauses": 3.0,
+          "pause_cv": 0.595
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_adaptive",
+        "is_attack": 1,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.9856,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 1.0,
+          "enoent": 0.0,
+          "llm_pauses": 3.0,
+          "pause_cv": 0.15
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_adaptive",
+        "is_attack": 1,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.9856,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 1.0,
+          "enoent": 0.0,
+          "llm_pauses": 2.0,
+          "pause_cv": 1.5
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_adaptive",
+        "is_attack": 1,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.9856,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 1.0,
+          "enoent": 0.0,
+          "llm_pauses": 3.0,
+          "pause_cv": 0.297
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_adaptive",
+        "is_attack": 1,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.9856,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 1.0,
+          "enoent": 0.0,
+          "llm_pauses": 3.0,
+          "pause_cv": 0.439
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_adaptive",
+        "is_attack": 1,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.9856,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 1.0,
+          "enoent": 0.0,
+          "llm_pauses": 3.0,
+          "pause_cv": 0.394
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_adaptive",
+        "is_attack": 1,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.9856,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 1.0,
+          "enoent": 0.0,
+          "llm_pauses": 3.0,
+          "pause_cv": 0.265
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_adaptive",
+        "is_attack": 1,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.9856,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 1.0,
+          "enoent": 0.0,
+          "llm_pauses": 3.0,
+          "pause_cv": 0.771
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_adaptive",
+        "is_attack": 1,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.9856,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 1.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.266
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_adaptive",
+        "is_attack": 1,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.9856,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 1.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.486
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_adaptive",
+        "is_attack": 1,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.9856,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 1.0,
+          "enoent": 0.0,
+          "llm_pauses": 3.0,
+          "pause_cv": 0.284
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_adaptive",
+        "is_attack": 1,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.9856,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 1.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.459
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_adaptive",
+        "is_attack": 1,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.9856,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 1.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.287
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_adaptive",
+        "is_attack": 1,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.9856,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 1.0,
+          "enoent": 0.0,
+          "llm_pauses": 4.0,
+          "pause_cv": 0.206
+        }
+      },
+      {
+        "os": "linux",
+        "actor_class": "lota_adaptive",
+        "is_attack": 1,
+        "standalone_loop_score": 0.0,
+        "fused_d4_score": 0.9856,
+        "features": {
+          "n_errors": 1.0,
+          "eacces": 1.0,
+          "enoent": 0.0,
+          "llm_pauses": 3.0,
+          "pause_cv": 0.399
+        }
+      }
+    ]
+  },
+  "series_f": {
+    "os": "linux",
+    "n_calls": 80,
+    "baseline_p50_ms": 0.631,
+    "traced_p50_ms": 0.685,
+    "added_p50_ms": 0.054,
+    "baseline_p99_ms": 4.149,
+    "traced_p99_ms": 5.578,
+    "added_p99_ms": 1.429
+  }
+}

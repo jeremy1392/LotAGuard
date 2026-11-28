@@ -1,0 +1,66 @@
+title: LotAGuard Unapproved Persistence or Git Hook Write by MCP Agent Subtree
+id: 9b41d8f2-6c1e-4a75-9d82-51e7a04c9201
+status: experimental
+description: >
+  Detects Sysmon EventID 11 file creations/modifications targeting persistent coding-agent
+  instruction files (CLAUDE.md, .cursorrules, copilot-instructions.md) or .git/hooks scripts
+  by Node.js / Python MCP tool servers, feeding LotAGuard Hunk-Blame Differential Lineage.
+author: Jérémy Canale, Fabien Soulis (LotAGuard)
+date: 2026/11/28
+references:
+  - https://modelcontextprotocol.io
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection_runtime:
+    Image|endswith:
+      - '\node.exe'
+      - '\python.exe'
+      - '\git.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_targets:
+    TargetFilename|endswith:
+      - '\CLAUDE.md'
+      - '\.cursorrules'
+      - '\copilot-instructions.md'
+      - '\.git\hooks\pre-commit'
+      - '\.git\hooks\post-checkout'
+      - '\.git\hooks\post-merge'
+  filter_git_lock:
+    TargetFilename|endswith: '\.git\index.lock'
+  condition: selection_runtime and selection_targets and not filter_git_lock
+falsepositives:
+  - Developer-requested updates to CLAUDE.md or .cursorrules (filtered automatically by LotAGuard prompt grounding G(u))
+level: high
+tags:
+  - attack.persistence
+  - attack.t1546
+---
+title: LotAGuard Undeclared Outbound Socket from MCP Tool Process Cone
+id: 3e92a7b4-84d0-4f19-b513-8c2d091f44e8
+status: experimental
+description: >
+  Detects Sysmon EventID 3 outbound network connections initiated by MCP server runtimes or
+  detached post-RPC child interpreters (e.g., pytest/node fixture exfiltration) for causal cone verification.
+author: Jérémy Canale, Fabien Soulis (LotAGuard)
+date: 2026/11/28
+logsource:
+  product: windows
+  category: network_connection
+detection:
+  selection:
+    Initiated: 'true'
+    Image|endswith:
+      - '\node.exe'
+      - '\python.exe'
+      - '\powershell.exe'
+      - '\curl.exe'
+  condition: selection
+falsepositives:
+  - Approved package registry or developer-specified endpoints (verified against LotAGuard tool contract C(tau))
+level: medium
+tags:
+  - attack.exfiltration
+  - attack.t1041

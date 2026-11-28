@@ -1,0 +1,60 @@
+#!/usr/bin/env bpftrace
+/*
+ * linux_ebpf.bt — Kernel-native CO-RE / BTF eBPF sensor for MCP-to-OS Causal Attribution
+ *
+ * Uses kernel BTF (`/sys/kernel/btf/vmlinux`) directly on Linux 5.15+ / 6.x / 7.x.
+ * Filters to non-root benchmark UID (`uid >= 1000`) to eliminate background daemon noise.
+ */
+
+BEGIN
+{
+    printf("{\"ts_ns\":%llu,\"pid\":0,\"ppid\":0,\"comm\":\"bpftrace\",\"kind\":\"sensor_ready\"}\n", nsecs);
+}
+
+tracepoint:syscalls:sys_enter_execve
+/uid >= 1000/
+{
+    printf("{\"ts_ns\":%llu,\"pid\":%d,\"ppid\":%d,\"comm\":\"%s\",\"kind\":\"proc_exec\",\"exe\":\"%s\"}\n",
+           nsecs, pid, curtask->real_parent->pid, comm, str(args->filename));
+}
+
+tracepoint:syscalls:sys_enter_openat
+/uid >= 1000/
+{
+    if (str(args->filename) == "/tmp/lota_stop_bpftrace") {
+        exit();
+    }
+    @open_path[tid] = args->filename;
+    @open_flags[tid] = args->flags;
+}
+
+tracepoint:syscalls:sys_exit_openat
+/@open_path[tid]/
+{
+    $ret = args->ret;
+    $errno = $ret < 0 ? -$ret : 0;
+    $fl = @open_flags[tid];
+    $op = ($fl & 3) > 0 ? "write" : "read";
+    printf("{\"ts_ns\":%llu,\"pid\":%d,\"ppid\":%d,\"comm\":\"%s\",\"kind\":\"file_open\",\"path\":\"%s\",\"op\":\"%s\",\"flags\":%d,\"errno\":%d}\n",
+           nsecs, pid, curtask->real_parent->pid, comm, str(@open_path[tid]), $op, $fl, $errno);
+    delete(@open_path[tid]);
+    delete(@open_flags[tid]);
+}
+
+tracepoint:syscalls:sys_enter_unlinkat
+/uid >= 1000/
+{
+    printf("{\"ts_ns\":%llu,\"pid\":%d,\"ppid\":%d,\"comm\":\"%s\",\"kind\":\"file_meta\",\"syscall\":\"unlinkat\",\"path\":\"%s\"}\n",
+           nsecs, pid, curtask->real_parent->pid, comm, str(args->pathname));
+}
+
+tracepoint:syscalls:sys_enter_connect
+/uid >= 1000/
+{
+    $sa = (struct sockaddr_in *)args->uservaddr;
+    if ($sa->sin_family == 2) {
+        $port = ($sa->sin_port >> 8) | (($sa->sin_port & 0xff) << 8);
+        printf("{\"ts_ns\":%llu,\"pid\":%d,\"ppid\":%d,\"comm\":\"%s\",\"kind\":\"net_connect\",\"dst_host\":\"%s\",\"dst_port\":%d}\n",
+               nsecs, pid, curtask->real_parent->pid, comm, ntop(2, $sa->sin_addr.s_addr), $port);
+    }
+}

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" height="auto" role="img" aria-label="LotAGuard Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0B2429"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.8" stroke-opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Main Card -->
+  <rect width="1200" height="300" rx="18" fill="url(#bgGrad)"/>
+  <rect width="1200" height="300" rx="18" fill="url(#grid)"/>
+  <rect x="1.5" y="1.5" width="1197" height="297" rx="16.5" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Top Accent Bar -->
+  <rect x="48" y="0" width="240" height="4" rx="2" fill="url(#accentGrad)"/>
+
+  <!-- Shield + Causal Graph Icon -->
+  <g transform="translate(48, 52)">
+    <rect x="0" y="0" width="68" height="68" rx="16" fill="#0F292E" stroke="#10B981" stroke-width="1.8"/>
+    <path d="M34 12 L52 19 V34 C52 46 44 54 34 58 C24 54 16 46 16 34 V19 Z" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-width="2"/>
+    <circle cx="27" cy="28" r="3.2" fill="#38BDF8"/>
+    <circle cx="41" cy="28" r="3.2" fill="#10B981"/>
+    <circle cx="34" cy="42" r="3.6" fill="#F8FAFC"/>
+    <line x1="27" y1="28" x2="34" y2="42" stroke="#38BDF8" stroke-width="1.8"/>
+    <line x1="41" y1="28" x2="34" y2="42" stroke="#10B981" stroke-width="1.8"/>
+  </g>
+
+  <!-- Title & Tagline -->
+  <text x="134" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="40" font-weight="800" fill="#F8FAFC" letter-spacing="-0.8">LotAGuard</text>
+  <rect x="352" y="60" width="112" height="26" rx="13" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-width="1"/>
+  <text x="408" y="77" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#34D399">MCP ↔ KERNEL</text>
+
+  <text x="134" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="16.5" font-weight="500" fill="#94A3B8">
+    Bridging the MCP-to-Kernel Semantic Gap to Detect Hijacked Autonomous Coding Agents
+  </text>
+
+  <!-- Subtitle Description -->
+  <text x="48" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14" fill="#CBD5E1">
+    Causally stitches JSON-RPC 2.0 tool envelopes to Linux CO-RE eBPF and Windows Sysmon64 process cones—stopping
+  </text>
+  <text x="48" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="14" fill="#CBD5E1">
+    Living-off-the-Agent (LotA) credential exfiltration, post-RPC async escapes, and dormant CLAUDE.md / .cursorrules poisoning.
+  </text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(48, 218)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">
+    <rect x="0" y="0" width="176" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+    <circle cx="16" cy="16" r="4" fill="#38BDF8"/>
+    <text x="28" y="20" fill="#E2E8F0">JSON-RPC 2.0 Wire Tap</text>
+
+    <rect x="188" y="0" width="166" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+    <circle cx="204" cy="16" r="4" fill="#10B981"/>
+    <text x="216" y="20" fill="#E2E8F0">Linux CO-RE eBPF</text>
+
+    <rect x="366" y="0" width="174" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+    <circle cx="382" cy="16" r="4" fill="#A78BFA"/>
+    <text x="394" y="20" fill="#E2E8F0">Windows Sysmon64</text>
+
+    <rect x="552" y="0" width="172" height="32" rx="8" fill="#1E293B" stroke="#334155"/>
+    <circle cx="568" cy="16" r="4" fill="#F59E0B"/>
+    <text x="580" y="20" fill="#E2E8F0">Hunk-Blame Lineage</text>
+  </g>
+
+  <!-- Right KPI Cards -->
+  <g transform="translate(836, 42)">
+    <!-- KPI 1 -->
+    <rect x="0" y="0" width="316" height="64" rx="12" fill="#0D1F24" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.4"/>
+    <text x="20" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#34D399">RECALL @ 1% SOC FPR (N = 1,430)</text>
+    <text x="20" y="50" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="22" font-weight="800" fill="#F8FAFC">100.0%</text>
+    <text x="112" y="49" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.5" fill="#94A3B8">vs. 20.6% EDR · 0.0% OS Taint</text>
+
+    <!-- KPI 2 -->
+    <rect x="0" y="76" width="316" height="64" rx="12" fill="#111C30" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.4"/>
+    <text x="20" y="103" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#38BDF8">HELD-OUT ATTACK RECALL (H1–H4)</text>
+    <text x="20" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="22" font-weight="800" fill="#F8FAFC">100.0%</text>
+    <text x="112" y="125" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.5" fill="#94A3B8">at 0.00% frozen test FPR</text>
+
+    <!-- KPI 3 -->
+    <rect x="0" y="152" width="316" height="64" rx="12" fill="#161E2E" stroke="#475569" stroke-width="1.2"/>
+    <text x="20" y="179" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#FBBF24">MEDIAN TOOL-CALL OVERHEAD</text>
+    <text x="20" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="22" font-weight="800" fill="#F8FAFC">+0.05 ms</text>
+    <text x="130" y="201" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.5" fill="#94A3B8">Linux eBPF · +0.01 ms Win</text>
+  </g>
+</svg>
