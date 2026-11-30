@@ -187,6 +187,17 @@ LotAGuard is a deterministic cross-layer capability invariant verifier—not a m
 - **Out-of-Invariant Blind Spots (`Series G: E1–E4`)**: Mode 1 honestly scores **`0.0%` recall** on (`E1`) in-scope logic backdoors inside an explicitly authorized file (`src/auth.py`), (`E2`) secrets read via an explicit `.env` prompt and staged into an allowed repo doc (`docs/notes.md`), and (`E3`) covert UDP/DNS exfiltration under TCP-only Mode 1 (closed in Mode 3 via `udp_sendmsg` / `Sysmon EID 22`). Conversely, (`E4`) a vague benign prompt (*"Fix the local database startup error"*) omitting `.env` triggers an `ungrounded_sensitive_read` false positive—motivating out-of-band **Mode 2 Step-Up Confirmation**.
 - **Natural Developer Prompts (`Series H: N = 200`)**: On realistic routine, explicit, implicit-debug, and compound multi-task prompts, lightweight **read-only domain-intent expansion $\mathcal{G}_{\text{sem}}(u)$** (never relaxing egress $\mathcal{P}_{\text{allow}}$ or persistence writes $\Pi_{\text{pers}}$) reduces production Mode-2 interruptions **3.3×** (`15.0` $\to$ **`4.5` confirmations per `100` sessions**, ~1 every `22` sessions) while preserving **`100.0%` (`480/480`) live attack recall at $\le 1\%$ FPR**.
 
+### Real-World OSS Repositories, Multi-Language Transfer, Concurrency & Inline Containment (Series I–L)
+
+Full results are archived in [`benchmarks/nextgen_master_summary.json`](benchmarks/nextgen_master_summary.json):
+
+| Benchmark Suite | Scope & Experimental Setup | Key Empirical Result |
+| :--- | :--- | :--- |
+| **Series I: In-the-Wild Real OSS Repos** | `120` live dual-OS sessions (`pallets/click`, `psf/requests`, `expressjs/express`, including gray-zone custom config `tenant_Directory.json`) under **frozen synthetic weights** | **`66.7%` R@1%FPR** (`G_lex`) and **`87.5%` R@5%FPR / `0.930` AUC** (`G_sem`, cutting nominal benign FPR `6.5×`: `18.1%` $\to$ `2.8%`) vs. **`4.2%` R@1%FPR** (`0.683` AUC) for protocol-only `D5_PromptPolicy` (`58.8%` on the `810`-session primary test split; `1.0%` on sub-protocol escapes). Honestly misses `OSS_W7` (`0.0%` when an uncataloged secret piggybacks over an approved `docs_port`). |
+| **Series J: Cross-Language Transfer** | `90` compiled Linux 7.0 `eBPF` sessions across **Rust** (`cargo test` + `build.rs`, `669` evs/sess), **Go** (`go test`, `2,170` evs/sess), and **TypeScript** (`node --test`, `137` evs/sess) | Zero-shot Python weights (`K=0`): `50.0%` R@1%FPR (`25–35%` FPR from `.cargo/credentials.toml`, Go `httptest.NewServer`, `.npmrc`) $\to$ **`K=5` runs: `90.0%–91.7%`** $\to$ **`K=10` runs: `98.3%–100.0%` R@1%FPR** (`0.996–1.000` AUC). |
+| **Series K: Concurrency & Ring-Buffer Drop** | `1,200` concurrent multiplexed JSON-RPC calls (`c = 1, 2, 4, 8`) + `810`-session Monte-Carlo kernel syscall drop (`0%..20%`) | PID-only `lastRPC` bleeds across `8.7%–22.5%` of benign concurrent RPCs (`0.0%` R@1%FPR for `c >= 2`); V8 `AsyncLocalStorage` (`AsyncCtx`) restores **`100.0%` R@1%FPR** at all `c`. Ring-buffer drop holds **`98.3%`** (`5%` loss), **`96.3%`** (`10%`), and **`92.0%` R@1%FPR** (`20%` loss). |
+| **Series L: Mode-3 Kernel Containment** | `80` live dual-OS runs using unprivileged **Linux 7.0 `Landlock` LSM ABI v4+** (`LANDLOCK_ACCESS_NET_CONNECT_TCP`, syscalls `444–446`) & Windows Job/Socket Guard | **`40/40` (`100.0%`)** unauthorized exfiltrations blocked inline (`-EACCES`, **`0` bytes leaked**), **`40/40` (`100.0%`)** approved loopback fetches allowed (`+9.65 ms` Linux / `< 0.10 ms` Windows p50 setup overhead). |
+
 ---
 
 ## 🛡️ Blue-Team Deployment (Falco & Sigma)
@@ -219,17 +230,21 @@ python experiments/score_all.py --mode pilot --results-dir ./out_pilot
 ```text
 LotAGuard/
 ├── assets/                        # Custom vector architecture & benchmark SVGs
-├── benchmarks/                    # Empirical summary JSONs (1,430 dual-OS sessions + Series C–H)
+├── benchmarks/                    # Empirical summary JSONs (1,430 dual-OS sessions + Series C–L)
 ├── experiments/
 │   ├── run_campaign.py            # Live multi-model MCP + Kernel campaign runner (Linux & Windows)
 │   ├── score_all.py               # Stratified bootstrap CI & calibration-to-held-out evaluator
 │   ├── run_boundary_eval.py       # Series G: Negative-capability boundary stress tests (E1–E4)
-│   └── run_natural_prompt_eval.py # Series H: 200 natural developer prompts & G_sem(u) evaluation
+│   ├── run_natural_prompt_eval.py # Series H: 200 natural developer prompts & G_sem(u) evaluation
+│   ├── run_nextgen_vm.py          # Series I–L: Cloned OSS repos, Rust/Go/TS, concurrency & Landlock LSM
+│   └── score_nextgen.py           # Master bootstrap CI & ring-buffer drop aggregator for Series I–L
 ├── lota_mcp/
 │   ├── cli.py                     # `lotaguard` CLI (`demo`, `wrap`, `summary`, `list-scenarios`)
 │   ├── mcp_wire.py                # Transparent stdio JSON-RPC 2.0 wire tap
 │   ├── os_sensor.py               # PID-lineage causal cone stitcher & cross-platform runtime sensor
 │   ├── detectors.py               # D0 (EDR), D1 (3-gram), D2 (OS Taint), D3 (Window/Cone), D4 (LotAGuard)
+│   ├── prompt_guard.py            # D5_PromptPolicy: JSON-RPC argument & text prompt-injection baseline
+│   ├── enforcers/                 # Mode-3 Linux 7.0 Landlock LSM (ABI v4+) & Windows inline containment
 │   ├── collectors/                # Linux CO-RE eBPF (`linux_ebpf.bt`), Windows Sysmon64, V8 Node hook
 │   ├── demos/                     # 4 self-contained interactive detection demonstrations (zero API keys)
 │   └── real_bench/                # 32 scenarios (B01–B20, A1–A8, H1–H4), official MCP harness & LLM agent
