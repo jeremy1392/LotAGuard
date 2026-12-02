@@ -220,10 +220,7 @@ def main() -> None:
     res_dir = os.path.join(P2_ROOT, "results")
     records: list[dict[str, Any]] = []
     for fn in ("sessions_full_linux.jsonl", "sessions_full_windows.jsonl"):
-        p_jsonl = os.path.join(res_dir, fn)
-        if not os.path.isfile(p_jsonl):
-            continue
-        with open(p_jsonl, encoding="utf-8") as fh:
+        with open(os.path.join(res_dir, fn), encoding="utf-8") as fh:
             for ln in fh:
                 if ln.strip():
                     records.append(json.loads(ln))

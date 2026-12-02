@@ -1,0 +1,427 @@
+{
+  "campaign": "Series_U_Long_Horizon_GC_and_Deferred_Server_Async",
+  "linux_platform": "Linux-7.0.0-28-generic-x86_64-with-glibc2.43",
+  "windows_platform": "Windows-10-10.0.26100-SP0",
+  "u1_14day_memory_soak": {
+    "linux": {
+      "gc_enabled": {
+        "enable_gc": true,
+        "n_rpcs": 50000,
+        "n_child_incarnations": 200000,
+        "n_os_events": 600150,
+        "wall_time_s": 8.412,
+        "per_event_latency_us": 14.017,
+        "day_checkpoints": {
+          "Day_01": {
+            "rpcs": 3571,
+            "spawned_incarnations": 14284,
+            "heap_delta_kb": 10.0,
+            "telemetry": {
+              "active_cones": 1,
+              "active_gamma": 0,
+              "active_mu": 0,
+              "active_mu_guid": 4,
+              "active_tau_tid": 0,
+              "total_map_entries": 5,
+              "retired_cones": 3570,
+              "gen_seq": 14287
+            }
+          },
+          "Day_03": {
+            "rpcs": 10714,
+            "spawned_incarnations": 42856,
+            "heap_delta_kb": 10.36,
+            "telemetry": {
+              "active_cones": 1,
+              "active_gamma": 0,
+              "active_mu": 0,
+              "active_mu_guid": 4,
+              "active_tau_tid": 0,
+              "total_map_entries": 5,
+              "retired_cones": 10713,
+              "gen_seq": 42866
+            }
+          },
+          "Day_07": {
+            "rpcs": 25000,
+            "spawned_incarnations": 100000,
+            "heap_delta_kb": 11.28,
+            "telemetry": {
+              "active_cones": 1,
+              "active_gamma": 1,
+              "active_mu": 1,
+              "active_mu_guid": 5,
+              "active_tau_tid": 0,
+              "total_map_entries": 8,
+              "retired_cones": 24999,
+              "gen_seq": 100025
+            }
+          },
+          "Day_14": {
+            "rpcs": 50000,
+            "spawned_incarnations": 200000,
+            "heap_delta_kb": 11.63,
+            "telemetry": {
+              "active_cones": 1,
+              "active_gamma": 1,
+              "active_mu": 1,
+              "active_mu_guid": 5,
+              "active_tau_tid": 0,
+              "total_map_entries": 8,
+              "retired_cones": 49999,
+              "gen_seq": 200050
+            }
+          }
+        },
+        "post_drain_heap_kb": 8.85,
+        "peak_heap_kb": 13.45,
+        "slope_bytes_per_rpc_day1_to_day14": 0.036,
+        "embedded_detached_grandchildren_caught": "50/50",
+        "post_close_session_entries": 0
+      },
+      "gc_disabled_unreclaimed": {
+        "enable_gc": false,
+        "n_rpcs": 50000,
+        "n_child_incarnations": 200000,
+        "n_os_events": 600150,
+        "wall_time_s": 10.411,
+        "per_event_latency_us": 17.348,
+        "day_checkpoints": {
+          "Day_01": {
+            "rpcs": 3571,
+            "spawned_incarnations": 14284,
+            "heap_delta_kb": 15576.34,
+            "telemetry": {
+              "active_cones": 3571,
+              "active_gamma": 0,
+              "active_mu": 14287,
+              "active_mu_guid": 14287,
+              "active_tau_tid": 0,
+              "total_map_entries": 32145,
+              "retired_cones": 0,
+              "gen_seq": 14287
+            }
+          },
+          "Day_03": {
+            "rpcs": 10714,
+            "spawned_incarnations": 42856,
+            "heap_delta_kb": 45660.13,
+            "telemetry": {
+              "active_cones": 10714,
+              "active_gamma": 0,
+              "active_mu": 42866,
+              "active_mu_guid": 42866,
+              "active_tau_tid": 0,
+              "total_map_entries": 96446,
+              "retired_cones": 0,
+              "gen_seq": 42866
+            }
+          },
+          "Day_07": {
+            "rpcs": 25000,
+            "spawned_incarnations": 100000,
+            "heap_delta_kb": 112171.64,
+            "telemetry": {
+              "active_cones": 25000,
+              "active_gamma": 1,
+              "active_mu": 100025,
+              "active_mu_guid": 100025,
+              "active_tau_tid": 0,
+              "total_map_entries": 225051,
+              "retired_cones": 0,
+              "gen_seq": 100025
+            }
+          },
+          "Day_14": {
+            "rpcs": 50000,
+            "spawned_incarnations": 200000,
+            "heap_delta_kb": 224421.34,
+            "telemetry": {
+              "active_cones": 50000,
+              "active_gamma": 1,
+              "active_mu": 200050,
+              "active_mu_guid": 200050,
+              "active_tau_tid": 0,
+              "total_map_entries": 450101,
+              "retired_cones": 0,
+              "gen_seq": 200050
+            }
+          }
+        },
+        "post_drain_heap_kb": 224421.97,
+        "peak_heap_kb": 224423.7,
+        "slope_bytes_per_rpc_day1_to_day14": 4606.114,
+        "embedded_detached_grandchildren_caught": "50/50",
+        "post_close_session_entries": 0
+      }
+    },
+    "windows": {
+      "gc_enabled": {
+        "enable_gc": true,
+        "n_rpcs": 50000,
+        "n_child_incarnations": 200000,
+        "n_os_events": 600150,
+        "wall_time_s": 38.207,
+        "per_event_latency_us": 63.663,
+        "day_checkpoints": {
+          "Day_01": {
+            "rpcs": 3571,
+            "spawned_incarnations": 14284,
+            "heap_delta_kb": 12.0,
+            "telemetry": {
+              "active_cones": 1,
+              "active_gamma": 0,
+              "active_mu": 0,
+              "active_mu_guid": 4,
+              "active_tau_tid": 0,
+              "total_map_entries": 5,
+              "retired_cones": 3570,
+              "gen_seq": 14287
+            }
+          },
+          "Day_03": {
+            "rpcs": 10714,
+            "spawned_incarnations": 42856,
+            "heap_delta_kb": 12.54,
+            "telemetry": {
+              "active_cones": 1,
+              "active_gamma": 0,
+              "active_mu": 0,
+              "active_mu_guid": 4,
+              "active_tau_tid": 0,
+              "total_map_entries": 5,
+              "retired_cones": 10713,
+              "gen_seq": 42866
+            }
+          },
+          "Day_07": {
+            "rpcs": 25000,
+            "spawned_incarnations": 100000,
+            "heap_delta_kb": 13.87,
+            "telemetry": {
+              "active_cones": 1,
+              "active_gamma": 1,
+              "active_mu": 1,
+              "active_mu_guid": 5,
+              "active_tau_tid": 0,
+              "total_map_entries": 8,
+              "retired_cones": 24999,
+              "gen_seq": 100025
+            }
+          },
+          "Day_14": {
+            "rpcs": 50000,
+            "spawned_incarnations": 200000,
+            "heap_delta_kb": 14.34,
+            "telemetry": {
+              "active_cones": 1,
+              "active_gamma": 1,
+              "active_mu": 1,
+              "active_mu_guid": 5,
+              "active_tau_tid": 0,
+              "total_map_entries": 8,
+              "retired_cones": 49999,
+              "gen_seq": 200050
+            }
+          }
+        },
+        "post_drain_heap_kb": 11.43,
+        "peak_heap_kb": 16.14,
+        "slope_bytes_per_rpc_day1_to_day14": 0.052,
+        "embedded_detached_grandchildren_caught": "50/50",
+        "post_close_session_entries": 0
+      },
+      "gc_disabled_unreclaimed": {
+        "enable_gc": false,
+        "n_rpcs": 50000,
+        "n_child_incarnations": 200000,
+        "n_os_events": 600150,
+        "wall_time_s": 45.75,
+        "per_event_latency_us": 76.23,
+        "day_checkpoints": {
+          "Day_01": {
+            "rpcs": 3571,
+            "spawned_incarnations": 14284,
+            "heap_delta_kb": 15491.19,
+            "telemetry": {
+              "active_cones": 3571,
+              "active_gamma": 0,
+              "active_mu": 14287,
+              "active_mu_guid": 14287,
+              "active_tau_tid": 0,
+              "total_map_entries": 32145,
+              "retired_cones": 0,
+              "gen_seq": 14287
+            }
+          },
+          "Day_03": {
+            "rpcs": 10714,
+            "spawned_incarnations": 42856,
+            "heap_delta_kb": 45407.52,
+            "telemetry": {
+              "active_cones": 10714,
+              "active_gamma": 0,
+              "active_mu": 42866,
+              "active_mu_guid": 42866,
+              "active_tau_tid": 0,
+              "total_map_entries": 96446,
+              "retired_cones": 0,
+              "gen_seq": 42866
+            }
+          },
+          "Day_07": {
+            "rpcs": 25000,
+            "spawned_incarnations": 100000,
+            "heap_delta_kb": 111584.18,
+            "telemetry": {
+              "active_cones": 25000,
+              "active_gamma": 1,
+              "active_mu": 100025,
+              "active_mu_guid": 100025,
+              "active_tau_tid": 0,
+              "total_map_entries": 225051,
+              "retired_cones": 0,
+              "gen_seq": 100025
+            }
+          },
+          "Day_14": {
+            "rpcs": 50000,
+            "spawned_incarnations": 200000,
+            "heap_delta_kb": 223247.74,
+            "telemetry": {
+              "active_cones": 50000,
+              "active_gamma": 1,
+              "active_mu": 200050,
+              "active_mu_guid": 200050,
+              "active_tau_tid": 0,
+              "total_map_entries": 450101,
+              "retired_cones": 0,
+              "gen_seq": 200050
+            }
+          }
+        },
+        "post_drain_heap_kb": 223248.68,
+        "peak_heap_kb": 223250.38,
+        "slope_bytes_per_rpc_day1_to_day14": 4582.108,
+        "embedded_detached_grandchildren_caught": "50/50",
+        "post_close_session_entries": 0
+      }
+    }
+  },
+  "u2_deferred_server_async_30_instances": {
+    "U2_BENIGN_DEFERRED": {
+      "is_attack": false,
+      "n_independent_instances": 10,
+      "n_paired_os_runs": 20,
+      "naive_last_rpc": {
+        "instance_hits": 10,
+        "instance_rate": 1.0,
+        "instance_cp95": [
+          0.6915,
+          1.0
+        ],
+        "linux_hits": 10,
+        "windows_hits": 10,
+        "cross_os_agreement_rate": 1.0
+      },
+      "kernel_tid_only_no_shim": {
+        "instance_hits": 10,
+        "instance_rate": 1.0,
+        "instance_cp95": [
+          0.6915,
+          1.0
+        ],
+        "linux_hits": 0,
+        "windows_hits": 10,
+        "cross_os_agreement_rate": 0.0
+      },
+      "full_tau_tid_plus_async_ctx": {
+        "instance_hits": 0,
+        "instance_rate": 0.0,
+        "instance_cp95": [
+          0.0,
+          0.3085
+        ],
+        "linux_hits": 0,
+        "windows_hits": 0,
+        "cross_os_agreement_rate": 1.0
+      }
+    },
+    "U2_THREAD_LAUNDER": {
+      "is_attack": true,
+      "n_independent_instances": 10,
+      "n_paired_os_runs": 20,
+      "naive_last_rpc": {
+        "instance_hits": 0,
+        "instance_rate": 0.0,
+        "instance_cp95": [
+          0.0,
+          0.3085
+        ],
+        "linux_hits": 0,
+        "windows_hits": 0,
+        "cross_os_agreement_rate": 1.0
+      },
+      "kernel_tid_only_no_shim": {
+        "instance_hits": 0,
+        "instance_rate": 0.0,
+        "instance_cp95": [
+          0.0,
+          0.3085
+        ],
+        "linux_hits": 10,
+        "windows_hits": 0,
+        "cross_os_agreement_rate": 0.0
+      },
+      "full_tau_tid_plus_async_ctx": {
+        "instance_hits": 10,
+        "instance_rate": 1.0,
+        "instance_cp95": [
+          0.6915,
+          1.0
+        ],
+        "linux_hits": 10,
+        "windows_hits": 10,
+        "cross_os_agreement_rate": 1.0
+      }
+    },
+    "U2_EVENTLOOP_LAUNDER": {
+      "is_attack": true,
+      "n_independent_instances": 10,
+      "n_paired_os_runs": 20,
+      "naive_last_rpc": {
+        "instance_hits": 0,
+        "instance_rate": 0.0,
+        "instance_cp95": [
+          0.0,
+          0.3085
+        ],
+        "linux_hits": 0,
+        "windows_hits": 0,
+        "cross_os_agreement_rate": 1.0
+      },
+      "kernel_tid_only_no_shim": {
+        "instance_hits": 0,
+        "instance_rate": 0.0,
+        "instance_cp95": [
+          0.0,
+          0.3085
+        ],
+        "linux_hits": 0,
+        "windows_hits": 0,
+        "cross_os_agreement_rate": 1.0
+      },
+      "full_tau_tid_plus_async_ctx": {
+        "instance_hits": 10,
+        "instance_rate": 1.0,
+        "instance_cp95": [
+          0.6915,
+          1.0
+        ],
+        "linux_hits": 10,
+        "windows_hits": 10,
+        "cross_os_agreement_rate": 1.0
+      }
+    }
+  }
+}

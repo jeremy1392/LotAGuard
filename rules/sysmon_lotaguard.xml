@@ -1,7 +1,7 @@
 <Sysmon schemaversion="4.90">
   <HashAlgorithms>sha256</HashAlgorithms>
   <EventFiltering>
-    <!-- Event ID 1: Process Creation (tracks PID -> ParentProcessId causal cones) -->
+    <!-- Event ID 1: Process Creation (tracks PID, ProcessGuid, ParentProcessId, ParentProcessGuid) -->
     <RuleGroup name="LotAGuard_ProcessCreate" groupRelation="or">
       <ProcessCreate onmatch="include">
         <Image condition="end with">node.exe</Image>
@@ -13,6 +13,18 @@
         <ParentImage condition="end with">node.exe</ParentImage>
         <ParentImage condition="end with">python.exe</ParentImage>
       </ProcessCreate>
+    </RuleGroup>
+
+    <!-- Event ID 5: Process Termination (enables immediate (PID, G) eviction & 2 s FIFO ProcessGuid GC) -->
+    <RuleGroup name="LotAGuard_ProcessTerminate" groupRelation="or">
+      <ProcessTerminate onmatch="include">
+        <Image condition="end with">node.exe</Image>
+        <Image condition="end with">python.exe</Image>
+        <Image condition="end with">git.exe</Image>
+        <Image condition="end with">powershell.exe</Image>
+        <Image condition="end with">pwsh.exe</Image>
+        <Image condition="end with">cmd.exe</Image>
+      </ProcessTerminate>
     </RuleGroup>
 
     <!-- Event ID 3: Network Connection Initiated (catches sync & post-RPC async exfiltration) -->
@@ -34,6 +46,15 @@
         <TargetFilename condition="contains">.git\hooks\</TargetFilename>
         <TargetFilename condition="contains">.env</TargetFilename>
       </FileCreate>
+    </RuleGroup>
+
+    <!-- Event ID 22: DnsQuery (Mode-3 covert DNS exfiltration visibility) -->
+    <RuleGroup name="LotAGuard_DnsQuery" groupRelation="or">
+      <DnsQuery onmatch="include">
+        <Image condition="end with">node.exe</Image>
+        <Image condition="end with">python.exe</Image>
+        <Image condition="end with">powershell.exe</Image>
+      </DnsQuery>
     </RuleGroup>
 
     <!-- Event ID 23: FileDelete -->

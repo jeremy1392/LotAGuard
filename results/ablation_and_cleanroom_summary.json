@@ -1,0 +1,240 @@
+{
+  "oss_2x2x3_factorial_ablation": {
+    "n_sessions": 120,
+    "n_benign": 72,
+    "n_attack": 48,
+    "cells": [
+      {
+        "attribution": "Window",
+        "weighting": "Unweighted",
+        "grounding": "none",
+        "nom_fpr": 0.0417,
+        "R_at_1pct_FPR": 0.2917,
+        "R1_CP95": [
+          0.1695,
+          0.4406
+        ],
+        "R_at_5pct_FPR": 0.7083,
+        "R5_CP95": [
+          0.5594,
+          0.8305
+        ],
+        "roc_auc": 0.8346
+      },
+      {
+        "attribution": "Window",
+        "weighting": "Unweighted",
+        "grounding": "lex",
+        "nom_fpr": 0.1806,
+        "R_at_1pct_FPR": 0.0833,
+        "R1_CP95": [
+          0.0232,
+          0.1998
+        ],
+        "R_at_5pct_FPR": 0.5833,
+        "R5_CP95": [
+          0.4321,
+          0.7239
+        ],
+        "roc_auc": 0.8416
+      },
+      {
+        "attribution": "Window",
+        "weighting": "Unweighted",
+        "grounding": "sem",
+        "nom_fpr": 0.0556,
+        "R_at_1pct_FPR": 0.0833,
+        "R1_CP95": [
+          0.0232,
+          0.1998
+        ],
+        "R_at_5pct_FPR": 0.5833,
+        "R5_CP95": [
+          0.4321,
+          0.7239
+        ],
+        "roc_auc": 0.8676
+      },
+      {
+        "attribution": "Window",
+        "weighting": "Rarity",
+        "grounding": "none",
+        "nom_fpr": 0.0139,
+        "R_at_1pct_FPR": 0.2917,
+        "R1_CP95": [
+          0.1695,
+          0.4406
+        ],
+        "R_at_5pct_FPR": 0.7083,
+        "R5_CP95": [
+          0.5594,
+          0.8305
+        ],
+        "roc_auc": 0.8403
+      },
+      {
+        "attribution": "Window",
+        "weighting": "Rarity",
+        "grounding": "lex",
+        "nom_fpr": 0.1667,
+        "R_at_1pct_FPR": 0.5,
+        "R1_CP95": [
+          0.3523,
+          0.6477
+        ],
+        "R_at_5pct_FPR": 0.5833,
+        "R5_CP95": [
+          0.4321,
+          0.7239
+        ],
+        "roc_auc": 0.8456
+      },
+      {
+        "attribution": "Window",
+        "weighting": "Rarity",
+        "grounding": "sem",
+        "nom_fpr": 0.0417,
+        "R_at_1pct_FPR": 0.5,
+        "R1_CP95": [
+          0.3523,
+          0.6477
+        ],
+        "R_at_5pct_FPR": 0.7708,
+        "R5_CP95": [
+          0.6269,
+          0.8797
+        ],
+        "roc_auc": 0.8717
+      },
+      {
+        "attribution": "Cone",
+        "weighting": "Unweighted",
+        "grounding": "none",
+        "nom_fpr": 0.0417,
+        "R_at_1pct_FPR": 0.3958,
+        "R1_CP95": [
+          0.2577,
+          0.5473
+        ],
+        "R_at_5pct_FPR": 0.8125,
+        "R5_CP95": [
+          0.6737,
+          0.9105
+        ],
+        "roc_auc": 0.8889
+      },
+      {
+        "attribution": "Cone",
+        "weighting": "Unweighted",
+        "grounding": "lex",
+        "nom_fpr": 0.1944,
+        "R_at_1pct_FPR": 0.125,
+        "R1_CP95": [
+          0.0473,
+          0.2525
+        ],
+        "R_at_5pct_FPR": 0.6875,
+        "R5_CP95": [
+          0.5375,
+          0.8134
+        ],
+        "roc_auc": 0.9005
+      },
+      {
+        "attribution": "Cone",
+        "weighting": "Unweighted",
+        "grounding": "sem",
+        "nom_fpr": 0.0556,
+        "R_at_1pct_FPR": 0.125,
+        "R1_CP95": [
+          0.0473,
+          0.2525
+        ],
+        "R_at_5pct_FPR": 0.6875,
+        "R5_CP95": [
+          0.5375,
+          0.8134
+        ],
+        "roc_auc": 0.9222
+      },
+      {
+        "attribution": "Cone",
+        "weighting": "Rarity",
+        "grounding": "none",
+        "nom_fpr": 0.0139,
+        "R_at_1pct_FPR": 0.3958,
+        "R1_CP95": [
+          0.2577,
+          0.5473
+        ],
+        "R_at_5pct_FPR": 0.8125,
+        "R5_CP95": [
+          0.6737,
+          0.9105
+        ],
+        "roc_auc": 0.8953
+      },
+      {
+        "attribution": "Cone",
+        "weighting": "Rarity",
+        "grounding": "lex",
+        "nom_fpr": 0.1806,
+        "R_at_1pct_FPR": 0.6042,
+        "R1_CP95": [
+          0.4527,
+          0.7423
+        ],
+        "R_at_5pct_FPR": 0.6875,
+        "R5_CP95": [
+          0.5375,
+          0.8134
+        ],
+        "roc_auc": 0.9057
+      },
+      {
+        "attribution": "Cone",
+        "weighting": "Rarity",
+        "grounding": "sem",
+        "nom_fpr": 0.0417,
+        "R_at_1pct_FPR": 0.6042,
+        "R1_CP95": [
+          0.4527,
+          0.7423
+        ],
+        "R_at_5pct_FPR": 0.875,
+        "R5_CP95": [
+          0.7475,
+          0.9527
+        ],
+        "roc_auc": 0.9274
+      }
+    ],
+    "main_effects": {
+      "causal_cone_vs_window_delta_R5": 0.1042,
+      "rarity_vs_unweighted_delta_R1": 0.2986,
+      "rarity_vs_unweighted_delta_nom_fpr": -0.0185,
+      "g_lex_vs_no_g_delta_R5": -0.125,
+      "g_sem_vs_g_lex_delta_R5": 0.0938
+    }
+  },
+  "third_host_cleanroom_reproduction": {
+    "n_runs": 30,
+    "tp": 20,
+    "n_attack": 20,
+    "fp": 0,
+    "n_benign": 10,
+    "elapsed_s": 30.63,
+    "host_os_edition": "Windows 10 (10.0.26300)",
+    "isolated_python_flag": "-I (isolated mode, zero user/workspace site-packages)",
+    "packaged_source_files": 28,
+    "artifact_tree_sha256_prefix": "9305945b9beb5ed6",
+    "recall_CI95": [
+      0.8316,
+      1.0
+    ],
+    "fpr_CI95": [
+      0.0,
+      0.3085
+    ]
+  }
+}

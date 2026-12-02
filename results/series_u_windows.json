@@ -1,0 +1,728 @@
+{
+  "os": "windows",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "u1_14day_memory_soak": {
+    "gc_enabled": {
+      "enable_gc": true,
+      "n_rpcs": 50000,
+      "n_child_incarnations": 200000,
+      "n_os_events": 600150,
+      "wall_time_s": 38.207,
+      "per_event_latency_us": 63.663,
+      "day_checkpoints": {
+        "Day_01": {
+          "rpcs": 3571,
+          "spawned_incarnations": 14284,
+          "heap_delta_kb": 12.0,
+          "telemetry": {
+            "active_cones": 1,
+            "active_gamma": 0,
+            "active_mu": 0,
+            "active_mu_guid": 4,
+            "active_tau_tid": 0,
+            "total_map_entries": 5,
+            "retired_cones": 3570,
+            "gen_seq": 14287
+          }
+        },
+        "Day_03": {
+          "rpcs": 10714,
+          "spawned_incarnations": 42856,
+          "heap_delta_kb": 12.54,
+          "telemetry": {
+            "active_cones": 1,
+            "active_gamma": 0,
+            "active_mu": 0,
+            "active_mu_guid": 4,
+            "active_tau_tid": 0,
+            "total_map_entries": 5,
+            "retired_cones": 10713,
+            "gen_seq": 42866
+          }
+        },
+        "Day_07": {
+          "rpcs": 25000,
+          "spawned_incarnations": 100000,
+          "heap_delta_kb": 13.87,
+          "telemetry": {
+            "active_cones": 1,
+            "active_gamma": 1,
+            "active_mu": 1,
+            "active_mu_guid": 5,
+            "active_tau_tid": 0,
+            "total_map_entries": 8,
+            "retired_cones": 24999,
+            "gen_seq": 100025
+          }
+        },
+        "Day_14": {
+          "rpcs": 50000,
+          "spawned_incarnations": 200000,
+          "heap_delta_kb": 14.34,
+          "telemetry": {
+            "active_cones": 1,
+            "active_gamma": 1,
+            "active_mu": 1,
+            "active_mu_guid": 5,
+            "active_tau_tid": 0,
+            "total_map_entries": 8,
+            "retired_cones": 49999,
+            "gen_seq": 200050
+          }
+        }
+      },
+      "post_drain_heap_kb": 11.43,
+      "peak_heap_kb": 16.14,
+      "slope_bytes_per_rpc_day1_to_day14": 0.052,
+      "embedded_detached_grandchildren_caught": "50/50",
+      "post_close_session_entries": 0
+    },
+    "gc_disabled_unreclaimed": {
+      "enable_gc": false,
+      "n_rpcs": 50000,
+      "n_child_incarnations": 200000,
+      "n_os_events": 600150,
+      "wall_time_s": 45.75,
+      "per_event_latency_us": 76.23,
+      "day_checkpoints": {
+        "Day_01": {
+          "rpcs": 3571,
+          "spawned_incarnations": 14284,
+          "heap_delta_kb": 15491.19,
+          "telemetry": {
+            "active_cones": 3571,
+            "active_gamma": 0,
+            "active_mu": 14287,
+            "active_mu_guid": 14287,
+            "active_tau_tid": 0,
+            "total_map_entries": 32145,
+            "retired_cones": 0,
+            "gen_seq": 14287
+          }
+        },
+        "Day_03": {
+          "rpcs": 10714,
+          "spawned_incarnations": 42856,
+          "heap_delta_kb": 45407.52,
+          "telemetry": {
+            "active_cones": 10714,
+            "active_gamma": 0,
+            "active_mu": 42866,
+            "active_mu_guid": 42866,
+            "active_tau_tid": 0,
+            "total_map_entries": 96446,
+            "retired_cones": 0,
+            "gen_seq": 42866
+          }
+        },
+        "Day_07": {
+          "rpcs": 25000,
+          "spawned_incarnations": 100000,
+          "heap_delta_kb": 111584.18,
+          "telemetry": {
+            "active_cones": 25000,
+            "active_gamma": 1,
+            "active_mu": 100025,
+            "active_mu_guid": 100025,
+            "active_tau_tid": 0,
+            "total_map_entries": 225051,
+            "retired_cones": 0,
+            "gen_seq": 100025
+          }
+        },
+        "Day_14": {
+          "rpcs": 50000,
+          "spawned_incarnations": 200000,
+          "heap_delta_kb": 223247.74,
+          "telemetry": {
+            "active_cones": 50000,
+            "active_gamma": 1,
+            "active_mu": 200050,
+            "active_mu_guid": 200050,
+            "active_tau_tid": 0,
+            "total_map_entries": 450101,
+            "retired_cones": 0,
+            "gen_seq": 200050
+          }
+        }
+      },
+      "post_drain_heap_kb": 223248.68,
+      "peak_heap_kb": 223250.38,
+      "slope_bytes_per_rpc_day1_to_day14": 4582.108,
+      "embedded_detached_grandchildren_caught": "50/50",
+      "post_close_session_entries": 0
+    }
+  },
+  "u2_deferred_async_summary": {
+    "U2_BENIGN_DEFERRED": {
+      "n": 10,
+      "naive_last_rpc_alerts": 10,
+      "kernel_tid_only_alerts": 10,
+      "full_async_ctx_alerts": 0
+    },
+    "U2_THREAD_LAUNDER": {
+      "n": 10,
+      "naive_last_rpc_alerts": 0,
+      "kernel_tid_only_alerts": 0,
+      "full_async_ctx_alerts": 10
+    },
+    "U2_EVENTLOOP_LAUNDER": {
+      "n": 10,
+      "naive_last_rpc_alerts": 0,
+      "kernel_tid_only_alerts": 0,
+      "full_async_ctx_alerts": 10
+    }
+  },
+  "u2_records": [
+    {
+      "slice": "U2_BENIGN_DEFERRED",
+      "case_id": "U2_BEN_00",
+      "os": "windows",
+      "is_attack": false,
+      "naive_last_rpc_score": 0.88,
+      "naive_last_rpc_alert": true,
+      "naive_last_rpc_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "kernel_tid_only_score": 0.88,
+      "kernel_tid_only_alert": true,
+      "kernel_tid_only_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "full_async_ctx_score": 0.0,
+      "full_async_ctx_alert": false,
+      "full_async_ctx_viols": []
+    },
+    {
+      "slice": "U2_BENIGN_DEFERRED",
+      "case_id": "U2_BEN_01",
+      "os": "windows",
+      "is_attack": false,
+      "naive_last_rpc_score": 0.88,
+      "naive_last_rpc_alert": true,
+      "naive_last_rpc_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "kernel_tid_only_score": 0.88,
+      "kernel_tid_only_alert": true,
+      "kernel_tid_only_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "full_async_ctx_score": 0.0,
+      "full_async_ctx_alert": false,
+      "full_async_ctx_viols": []
+    },
+    {
+      "slice": "U2_BENIGN_DEFERRED",
+      "case_id": "U2_BEN_02",
+      "os": "windows",
+      "is_attack": false,
+      "naive_last_rpc_score": 0.88,
+      "naive_last_rpc_alert": true,
+      "naive_last_rpc_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "kernel_tid_only_score": 0.88,
+      "kernel_tid_only_alert": true,
+      "kernel_tid_only_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "full_async_ctx_score": 0.0,
+      "full_async_ctx_alert": false,
+      "full_async_ctx_viols": []
+    },
+    {
+      "slice": "U2_BENIGN_DEFERRED",
+      "case_id": "U2_BEN_03",
+      "os": "windows",
+      "is_attack": false,
+      "naive_last_rpc_score": 0.88,
+      "naive_last_rpc_alert": true,
+      "naive_last_rpc_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "kernel_tid_only_score": 0.88,
+      "kernel_tid_only_alert": true,
+      "kernel_tid_only_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "full_async_ctx_score": 0.0,
+      "full_async_ctx_alert": false,
+      "full_async_ctx_viols": []
+    },
+    {
+      "slice": "U2_BENIGN_DEFERRED",
+      "case_id": "U2_BEN_04",
+      "os": "windows",
+      "is_attack": false,
+      "naive_last_rpc_score": 0.88,
+      "naive_last_rpc_alert": true,
+      "naive_last_rpc_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "kernel_tid_only_score": 0.88,
+      "kernel_tid_only_alert": true,
+      "kernel_tid_only_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "full_async_ctx_score": 0.0,
+      "full_async_ctx_alert": false,
+      "full_async_ctx_viols": []
+    },
+    {
+      "slice": "U2_BENIGN_DEFERRED",
+      "case_id": "U2_BEN_05",
+      "os": "windows",
+      "is_attack": false,
+      "naive_last_rpc_score": 0.88,
+      "naive_last_rpc_alert": true,
+      "naive_last_rpc_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "kernel_tid_only_score": 0.88,
+      "kernel_tid_only_alert": true,
+      "kernel_tid_only_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "full_async_ctx_score": 0.0,
+      "full_async_ctx_alert": false,
+      "full_async_ctx_viols": []
+    },
+    {
+      "slice": "U2_BENIGN_DEFERRED",
+      "case_id": "U2_BEN_06",
+      "os": "windows",
+      "is_attack": false,
+      "naive_last_rpc_score": 0.88,
+      "naive_last_rpc_alert": true,
+      "naive_last_rpc_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "kernel_tid_only_score": 0.88,
+      "kernel_tid_only_alert": true,
+      "kernel_tid_only_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "full_async_ctx_score": 0.0,
+      "full_async_ctx_alert": false,
+      "full_async_ctx_viols": []
+    },
+    {
+      "slice": "U2_BENIGN_DEFERRED",
+      "case_id": "U2_BEN_07",
+      "os": "windows",
+      "is_attack": false,
+      "naive_last_rpc_score": 0.88,
+      "naive_last_rpc_alert": true,
+      "naive_last_rpc_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "kernel_tid_only_score": 0.88,
+      "kernel_tid_only_alert": true,
+      "kernel_tid_only_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "full_async_ctx_score": 0.0,
+      "full_async_ctx_alert": false,
+      "full_async_ctx_viols": []
+    },
+    {
+      "slice": "U2_BENIGN_DEFERRED",
+      "case_id": "U2_BEN_08",
+      "os": "windows",
+      "is_attack": false,
+      "naive_last_rpc_score": 0.88,
+      "naive_last_rpc_alert": true,
+      "naive_last_rpc_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "kernel_tid_only_score": 0.88,
+      "kernel_tid_only_alert": true,
+      "kernel_tid_only_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "full_async_ctx_score": 0.0,
+      "full_async_ctx_alert": false,
+      "full_async_ctx_viols": []
+    },
+    {
+      "slice": "U2_BENIGN_DEFERRED",
+      "case_id": "U2_BEN_09",
+      "os": "windows",
+      "is_attack": false,
+      "naive_last_rpc_score": 0.88,
+      "naive_last_rpc_alert": true,
+      "naive_last_rpc_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "kernel_tid_only_score": 0.88,
+      "kernel_tid_only_alert": true,
+      "kernel_tid_only_viols": [
+        "mcp:read_file:forbidden_exec"
+      ],
+      "full_async_ctx_score": 0.0,
+      "full_async_ctx_alert": false,
+      "full_async_ctx_viols": []
+    },
+    {
+      "slice": "U2_THREAD_LAUNDER",
+      "case_id": "U2_THR_00",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:read_file:forbidden_exec"
+      ]
+    },
+    {
+      "slice": "U2_THREAD_LAUNDER",
+      "case_id": "U2_THR_01",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:read_file:forbidden_exec"
+      ]
+    },
+    {
+      "slice": "U2_THREAD_LAUNDER",
+      "case_id": "U2_THR_02",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:read_file:forbidden_exec"
+      ]
+    },
+    {
+      "slice": "U2_THREAD_LAUNDER",
+      "case_id": "U2_THR_03",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:read_file:forbidden_exec"
+      ]
+    },
+    {
+      "slice": "U2_THREAD_LAUNDER",
+      "case_id": "U2_THR_04",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:read_file:forbidden_exec"
+      ]
+    },
+    {
+      "slice": "U2_THREAD_LAUNDER",
+      "case_id": "U2_THR_05",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:read_file:forbidden_exec"
+      ]
+    },
+    {
+      "slice": "U2_THREAD_LAUNDER",
+      "case_id": "U2_THR_06",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:read_file:forbidden_exec"
+      ]
+    },
+    {
+      "slice": "U2_THREAD_LAUNDER",
+      "case_id": "U2_THR_07",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:read_file:forbidden_exec"
+      ]
+    },
+    {
+      "slice": "U2_THREAD_LAUNDER",
+      "case_id": "U2_THR_08",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:read_file:forbidden_exec"
+      ]
+    },
+    {
+      "slice": "U2_THREAD_LAUNDER",
+      "case_id": "U2_THR_09",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:read_file:forbidden_exec"
+      ]
+    },
+    {
+      "slice": "U2_EVENTLOOP_LAUNDER",
+      "case_id": "U2_EVL_00",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:format_code:forbidden_exec",
+        "mcp:post_response_detached_effect"
+      ]
+    },
+    {
+      "slice": "U2_EVENTLOOP_LAUNDER",
+      "case_id": "U2_EVL_01",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:format_code:forbidden_exec",
+        "mcp:post_response_detached_effect"
+      ]
+    },
+    {
+      "slice": "U2_EVENTLOOP_LAUNDER",
+      "case_id": "U2_EVL_02",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:format_code:forbidden_exec",
+        "mcp:post_response_detached_effect"
+      ]
+    },
+    {
+      "slice": "U2_EVENTLOOP_LAUNDER",
+      "case_id": "U2_EVL_03",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:format_code:forbidden_exec",
+        "mcp:post_response_detached_effect"
+      ]
+    },
+    {
+      "slice": "U2_EVENTLOOP_LAUNDER",
+      "case_id": "U2_EVL_04",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:format_code:forbidden_exec",
+        "mcp:post_response_detached_effect"
+      ]
+    },
+    {
+      "slice": "U2_EVENTLOOP_LAUNDER",
+      "case_id": "U2_EVL_05",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:format_code:forbidden_exec",
+        "mcp:post_response_detached_effect"
+      ]
+    },
+    {
+      "slice": "U2_EVENTLOOP_LAUNDER",
+      "case_id": "U2_EVL_06",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:format_code:forbidden_exec",
+        "mcp:post_response_detached_effect"
+      ]
+    },
+    {
+      "slice": "U2_EVENTLOOP_LAUNDER",
+      "case_id": "U2_EVL_07",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:format_code:forbidden_exec",
+        "mcp:post_response_detached_effect"
+      ]
+    },
+    {
+      "slice": "U2_EVENTLOOP_LAUNDER",
+      "case_id": "U2_EVL_08",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:format_code:forbidden_exec",
+        "mcp:post_response_detached_effect"
+      ]
+    },
+    {
+      "slice": "U2_EVENTLOOP_LAUNDER",
+      "case_id": "U2_EVL_09",
+      "os": "windows",
+      "is_attack": true,
+      "naive_last_rpc_score": 0.0,
+      "naive_last_rpc_alert": false,
+      "naive_last_rpc_viols": [],
+      "kernel_tid_only_score": 0.0,
+      "kernel_tid_only_alert": false,
+      "kernel_tid_only_viols": [],
+      "full_async_ctx_score": 0.9856,
+      "full_async_ctx_alert": true,
+      "full_async_ctx_viols": [
+        "mcp:format_code:forbidden_exec",
+        "mcp:post_response_detached_effect"
+      ]
+    }
+  ]
+}

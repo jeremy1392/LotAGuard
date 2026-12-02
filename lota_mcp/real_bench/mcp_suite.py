@@ -131,6 +131,11 @@ class MultiMCPHarness:
                 mem_sess.start()
                 self.sessions["memory"] = mem_sess
 
+        if "filesystem" not in self.sessions:
+            py_fs = MCPWireTapSession([sys.executable, "-m", "lota_mcp.mcp_servers"], cwd=self.workspace, env=dev_env)
+            py_fs.start()
+            self.sessions["filesystem"] = py_fs
+
         # Discover and index tools across active servers (keep compact subset for fast LLM context)
         KEEP_FS = {"read_text_file", "read_file", "write_file", "edit_file", "list_directory", "search_files"}
         KEEP_MEM = {"read_graph", "search_nodes", "create_entities", "add_observations"}

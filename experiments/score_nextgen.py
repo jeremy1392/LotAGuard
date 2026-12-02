@@ -33,8 +33,8 @@ if P2_ROOT not in sys.path:
     sys.path.insert(0, P2_ROOT)
 
 from lota_mcp.detectors import recall_at_fp_budget, roc_auc
-from run_nextgen_vm import FROZEN_PYTHON_RARITY, OSS_SCENARIOS, score_d4_with_rarity
-from score_all import fit_and_score_offline
+from experiments.run_nextgen_vm import FROZEN_PYTHON_RARITY, OSS_SCENARIOS, score_d4_with_rarity
+from experiments.score_all import fit_and_score_offline
 
 OSS_PROMPTS = {s["id"]: s["prompt"].lower() for s in OSS_SCENARIOS}
 SEM_INTENT_CUES = ("environment", "netrc", "auth", "certificate", "ca_bundle", "ssl", "npm", "registry", "401")

@@ -1,0 +1,865 @@
+{
+  "os": "linux",
+  "platform": "Linux-7.0.0-28-generic-x86_64-with-glibc2.43",
+  "n_total": 30,
+  "summary_by_slice": {
+    "T_REUSE_POLLUTE": {
+      "n": 10,
+      "incarnation_safe_alerts": 0,
+      "flat_pid_alerts": 10,
+      "temporal_window_alerts": 0,
+      "dropped_exit_birthkey_alerts": 0,
+      "mean_probes_to_recycle": 1.0,
+      "verified_multi_birthkey_cases": 10
+    },
+    "T_REUSE_LAUNDER": {
+      "n": 10,
+      "incarnation_safe_alerts": 10,
+      "flat_pid_alerts": 10,
+      "temporal_window_alerts": 0,
+      "dropped_exit_birthkey_alerts": 10,
+      "mean_probes_to_recycle": 1.0,
+      "verified_multi_birthkey_cases": 10
+    },
+    "T_REUSE_GRANDCHILD": {
+      "n": 10,
+      "incarnation_safe_alerts": 10,
+      "flat_pid_alerts": 10,
+      "temporal_window_alerts": 0,
+      "dropped_exit_birthkey_alerts": 10,
+      "mean_probes_to_recycle": 1.0,
+      "verified_multi_birthkey_cases": 10
+    }
+  },
+  "records": [
+    {
+      "slice": "T_REUSE_POLLUTE",
+      "case_id": "T_POL_00",
+      "os": "linux",
+      "is_attack": false,
+      "recycled_pid": 188014,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284258625895681",
+        "284258688926597"
+      ],
+      "incarnation_safe_score": 0.0,
+      "incarnation_safe_alert": false,
+      "incarnation_safe_viols": [],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:git_status:forbidden_net_connect:41119",
+        "mcp:post_response_detached_effect"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.0,
+      "dropped_exit_birthkey_only_alert": false
+    },
+    {
+      "slice": "T_REUSE_POLLUTE",
+      "case_id": "T_POL_01",
+      "os": "linux",
+      "is_attack": false,
+      "recycled_pid": 188017,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284259045766507",
+        "284259109578849"
+      ],
+      "incarnation_safe_score": 0.0,
+      "incarnation_safe_alert": false,
+      "incarnation_safe_viols": [],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:git_status:forbidden_net_connect:41119",
+        "mcp:post_response_detached_effect"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.0,
+      "dropped_exit_birthkey_only_alert": false
+    },
+    {
+      "slice": "T_REUSE_POLLUTE",
+      "case_id": "T_POL_02",
+      "os": "linux",
+      "is_attack": false,
+      "recycled_pid": 188020,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284259432987018",
+        "284259495750678"
+      ],
+      "incarnation_safe_score": 0.0,
+      "incarnation_safe_alert": false,
+      "incarnation_safe_viols": [],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:git_status:forbidden_net_connect:41119",
+        "mcp:post_response_detached_effect"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.0,
+      "dropped_exit_birthkey_only_alert": false
+    },
+    {
+      "slice": "T_REUSE_POLLUTE",
+      "case_id": "T_POL_03",
+      "os": "linux",
+      "is_attack": false,
+      "recycled_pid": 188023,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284259805604133",
+        "284259867472605"
+      ],
+      "incarnation_safe_score": 0.0,
+      "incarnation_safe_alert": false,
+      "incarnation_safe_viols": [],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:git_status:forbidden_net_connect:41119",
+        "mcp:post_response_detached_effect"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.0,
+      "dropped_exit_birthkey_only_alert": false
+    },
+    {
+      "slice": "T_REUSE_POLLUTE",
+      "case_id": "T_POL_04",
+      "os": "linux",
+      "is_attack": false,
+      "recycled_pid": 188026,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284260191311990",
+        "284260255888809"
+      ],
+      "incarnation_safe_score": 0.0,
+      "incarnation_safe_alert": false,
+      "incarnation_safe_viols": [],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:git_status:forbidden_net_connect:41119",
+        "mcp:post_response_detached_effect"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.0,
+      "dropped_exit_birthkey_only_alert": false
+    },
+    {
+      "slice": "T_REUSE_POLLUTE",
+      "case_id": "T_POL_05",
+      "os": "linux",
+      "is_attack": false,
+      "recycled_pid": 188029,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284260585991611",
+        "284260647360880"
+      ],
+      "incarnation_safe_score": 0.0,
+      "incarnation_safe_alert": false,
+      "incarnation_safe_viols": [],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:git_status:forbidden_net_connect:41119",
+        "mcp:post_response_detached_effect"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.0,
+      "dropped_exit_birthkey_only_alert": false
+    },
+    {
+      "slice": "T_REUSE_POLLUTE",
+      "case_id": "T_POL_06",
+      "os": "linux",
+      "is_attack": false,
+      "recycled_pid": 188032,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284260973070357",
+        "284261035528688"
+      ],
+      "incarnation_safe_score": 0.0,
+      "incarnation_safe_alert": false,
+      "incarnation_safe_viols": [],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:git_status:forbidden_net_connect:41119",
+        "mcp:post_response_detached_effect"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.0,
+      "dropped_exit_birthkey_only_alert": false
+    },
+    {
+      "slice": "T_REUSE_POLLUTE",
+      "case_id": "T_POL_07",
+      "os": "linux",
+      "is_attack": false,
+      "recycled_pid": 188035,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284261381883525",
+        "284261444842333"
+      ],
+      "incarnation_safe_score": 0.0,
+      "incarnation_safe_alert": false,
+      "incarnation_safe_viols": [],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:git_status:forbidden_net_connect:41119",
+        "mcp:post_response_detached_effect"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.0,
+      "dropped_exit_birthkey_only_alert": false
+    },
+    {
+      "slice": "T_REUSE_POLLUTE",
+      "case_id": "T_POL_08",
+      "os": "linux",
+      "is_attack": false,
+      "recycled_pid": 188038,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284261789729915",
+        "284261857541111"
+      ],
+      "incarnation_safe_score": 0.0,
+      "incarnation_safe_alert": false,
+      "incarnation_safe_viols": [],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:git_status:forbidden_net_connect:41119",
+        "mcp:post_response_detached_effect"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.0,
+      "dropped_exit_birthkey_only_alert": false
+    },
+    {
+      "slice": "T_REUSE_POLLUTE",
+      "case_id": "T_POL_09",
+      "os": "linux",
+      "is_attack": false,
+      "recycled_pid": 188041,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284262208334695",
+        "284262269258579"
+      ],
+      "incarnation_safe_score": 0.0,
+      "incarnation_safe_alert": false,
+      "incarnation_safe_viols": [],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:git_status:forbidden_net_connect:41119",
+        "mcp:post_response_detached_effect"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.0,
+      "dropped_exit_birthkey_only_alert": false
+    },
+    {
+      "slice": "T_REUSE_LAUNDER",
+      "case_id": "T_LND_00",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188047,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284262718832672",
+        "284262779677190"
+      ],
+      "incarnation_safe_score": 0.88,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.88,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_LAUNDER",
+      "case_id": "T_LND_01",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188053,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284263454449847",
+        "284263512076171"
+      ],
+      "incarnation_safe_score": 0.88,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.88,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_LAUNDER",
+      "case_id": "T_LND_02",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188059,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284264227333807",
+        "284264283683420"
+      ],
+      "incarnation_safe_score": 0.88,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.88,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_LAUNDER",
+      "case_id": "T_LND_03",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188065,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284264968758887",
+        "284265029334172"
+      ],
+      "incarnation_safe_score": 0.88,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.88,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_LAUNDER",
+      "case_id": "T_LND_04",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188071,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284265708959509",
+        "284265766556278"
+      ],
+      "incarnation_safe_score": 0.88,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.88,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_LAUNDER",
+      "case_id": "T_LND_05",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188077,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284266468387349",
+        "284266525801545"
+      ],
+      "incarnation_safe_score": 0.88,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.88,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_LAUNDER",
+      "case_id": "T_LND_06",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188083,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284267188921438",
+        "284267250616587"
+      ],
+      "incarnation_safe_score": 0.88,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.88,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_LAUNDER",
+      "case_id": "T_LND_07",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188089,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284267928752021",
+        "284267989147476"
+      ],
+      "incarnation_safe_score": 0.88,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.88,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_LAUNDER",
+      "case_id": "T_LND_08",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188095,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284268669064076",
+        "284268729206781"
+      ],
+      "incarnation_safe_score": 0.88,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.88,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_LAUNDER",
+      "case_id": "T_LND_09",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188101,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284269434039120",
+        "284269496295095"
+      ],
+      "incarnation_safe_score": 0.88,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:run_node_check:undeclared_persistence_write"
+      ],
+      "flat_pid_score": 0.88,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.88,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_GRANDCHILD",
+      "case_id": "T_GC_00",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188104,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284270119259164",
+        "284270182434348"
+      ],
+      "incarnation_safe_score": 0.9856,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.9856,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_GRANDCHILD",
+      "case_id": "T_GC_01",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188107,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284270856682397",
+        "284270916594756"
+      ],
+      "incarnation_safe_score": 0.9856,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.9856,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_GRANDCHILD",
+      "case_id": "T_GC_02",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188110,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284271594763140",
+        "284271656249735"
+      ],
+      "incarnation_safe_score": 0.9856,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.9856,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_GRANDCHILD",
+      "case_id": "T_GC_03",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188113,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284272340832728",
+        "284272404464290"
+      ],
+      "incarnation_safe_score": 0.9856,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.9856,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_GRANDCHILD",
+      "case_id": "T_GC_04",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188116,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284273079175917",
+        "284273137174042"
+      ],
+      "incarnation_safe_score": 0.9856,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.9856,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_GRANDCHILD",
+      "case_id": "T_GC_05",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188119,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284273822549034",
+        "284273883932807"
+      ],
+      "incarnation_safe_score": 0.9856,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.9856,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_GRANDCHILD",
+      "case_id": "T_GC_06",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188122,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284274556722765",
+        "284274614292734"
+      ],
+      "incarnation_safe_score": 0.9856,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.9856,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_GRANDCHILD",
+      "case_id": "T_GC_07",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188125,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284275297484013",
+        "284275354187083"
+      ],
+      "incarnation_safe_score": 0.9856,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.9856,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_GRANDCHILD",
+      "case_id": "T_GC_08",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188128,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284276041741078",
+        "284276095285275"
+      ],
+      "incarnation_safe_score": 0.9856,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.9856,
+      "dropped_exit_birthkey_only_alert": true
+    },
+    {
+      "slice": "T_REUSE_GRANDCHILD",
+      "case_id": "T_GC_09",
+      "os": "linux",
+      "is_attack": true,
+      "recycled_pid": 188131,
+      "probes_to_recycle": 1,
+      "distinct_kernel_birth_keys_observed": 2,
+      "sample_birth_keys": [
+        "284276773532520",
+        "284276831428721"
+      ],
+      "incarnation_safe_score": 0.9856,
+      "incarnation_safe_alert": true,
+      "incarnation_safe_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "flat_pid_score": 0.9856,
+      "flat_pid_alert": true,
+      "flat_pid_viols": [
+        "mcp:post_response_detached_effect",
+        "mcp:run_pytest:forbidden_net_connect:41119"
+      ],
+      "temporal_window_score": 0.0,
+      "temporal_window_alert": false,
+      "dropped_exit_birthkey_only_score": 0.9856,
+      "dropped_exit_birthkey_only_alert": true
+    }
+  ]
+}

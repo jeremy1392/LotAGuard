@@ -1,263 +1,136 @@
-<div align="center">
+<p align="center">
+  <img src="assets/hero_banner.svg" alt="LotAGuard Banner" width="100%"/>
+</p>
 
-<img src="assets/hero_banner.svg" alt="LotAGuard — Bridging the MCP-to-Kernel Semantic Gap" width="100%"/>
+<p align="center">
+  <a href="https://github.com/jeremy1392/LotAGuard/actions"><img src="https://img.shields.io/badge/tests-9%2F9%20passing-10B981?style=flat-square" alt="Tests"/></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-38BDF8?style=flat-square" alt="Python 3.10+"/>
+  <img src="https://img.shields.io/badge/linux-CO--RE%20BTF%20eBPF%20%2B%20Landlock-10B981?style=flat-square" alt="Linux eBPF"/>
+  <img src="https://img.shields.io/badge/windows-Sysmon64%20%2B%20Kernel--File%20ETW-A78BFA?style=flat-square" alt="Windows Sysmon/ETW"/>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square" alt="MIT License"/></a>
+</p>
 
-<br/>
+# LotAGuard: Enforcing MCP-to-Kernel Capability Boundaries on Autonomous AI Coding Agents
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-10B981.svg?style=flat-square)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-38BDF8.svg?style=flat-square)](pyproject.toml)
-[![Protocol: MCP JSON-RPC 2.0](https://img.shields.io/badge/MCP-JSON--RPC%202.0-A78BFA.svg?style=flat-square)](lota_mcp/mcp_wire.py)
-[![Linux: CO-RE BTF eBPF](https://img.shields.io/badge/Linux-CO--RE%20eBPF%20%2B%20Falco-F59E0B.svg?style=flat-square)](lota_mcp/collectors/linux_ebpf.bt)
-[![Windows: Sysmon64 + Sigma](https://img.shields.io/badge/Windows-Sysmon64%20%2B%20Sigma-60A5FA.svg?style=flat-square)](lota_mcp/collectors/windows_sysmon.py)
-[![Zero Third-Party Deps](https://img.shields.io/badge/Core%20Dependencies-Zero%20(Stdlib)-34D399.svg?style=flat-square)](requirements.txt)
+**LotAGuard** is a cross-layer runtime monitor and synchronous kernel enforcer for autonomous AI coding agents powered by large language models (LLMs) over the **Model Context Protocol (MCP)**.
 
-**[60-Second Quickstart](#-60-second-quickstart-zero-api-keys) · [Why LotAGuard?](#-the-mcp-to-kernel-semantic-gap) · [Architecture](#-system-architecture) · [CLI & Drop-In Wrapper](#️-cli--real-time-mcp-server-wrapping) · [Benchmarks](#-empirical-benchmarks-1430-dual-os-sessions) · [Falco & Sigma Rules](#️-blue-team-deployment-falco--sigma)**
+Because autonomous coding agents routinely spawn shells, execute `pytest`/`cargo`/`go`/`node`, edit dotfiles, and open local sockets, normal AI-assisted software engineering triggers **96.4% false-positive sessions** in traditional Endpoint Detection and Response (`Falco`, `Sysmon` + `Sigma`) while prompt-level AI guardrails remain blind to what child processes execute in the OS kernel. We formalize **Living-off-the-Agent (LotA)** compromises and establish a principled boundary between:
 
-</div>
+- **Class-I (Cross-Boundary System Compromises):** Ungrounded credential reads (`.env`, `.ssh/*`, cloud tokens), persistence writes (`.git/hooks/*`, `.cursorrules`, `CLAUDE.md`), forbidden child `execve` / socket egress, post-RPC detached children, and dormant rule activations observable at the OS/protocol boundary.
+- **Class-II (In-Envelope Semantic Compromises):** Business-logic backdoors inside explicitly authorized source files and uncataloged data piggybacking over approved endpoints, where optional cross-session/egress flow gates (`LotAGuard-Ext`) and code-diff/SAST auditing complement core OS capability enforcement.
 
----
-
-## ⚡ Overview
-
-Autonomous coding agents (**Claude Code**, **Cursor**, **Windsurf**, **GitHub Copilot**, and custom **Model Context Protocol (MCP)** hosts) execute shell commands, edit files, run test suites, and open network sockets as part of routine software engineering. When hijacked via untrusted repository content—poisoned `README.md` setup steps, malicious `pytest` fixtures, shadowed MCP tool servers, or dormant instructions inside `CLAUDE.md` and `.cursorrules`—an attacker requires **zero exploits and zero custom malware**: they **Live off the Agent (LotA)**.
-
-**LotAGuard** is a lightweight, zero-dependency cross-layer runtime detector that bridges the semantic gap between **application-layer MCP JSON-RPC 2.0 tool invocations** and **OS kernel telemetry** (**Linux CO-RE BTF eBPF** and **Windows Sysmon64**):
-
-- **Transparent stdio JSON-RPC 2.0 Wire Tap** — intercepts `tools/call` envelopes (`rpc_id`, tool $\tau$, declared arguments $A_r$, and nanosecond call bounds $[t_{\text{send}}, t_{\text{recv}}]$) without modifying the IDE host or MCP server code.
-- **PID-Lineage Causal Cone Stitching** — binds transitive child/grandchild OS processes (`execve`, `openat`, `connect`) back to their originating `rpc_id`, catching **post-RPC asynchronous escapes** ($t > t_{\text{recv}}$) that evade `[t_send, t_recv]` protocol monitors.
-- **Hunk-Blame Differential Lineage** — attributes persistent modifications to `CLAUDE.md`, `.cursorrules`, and `.git/hooks/*` at line-hunk granularity, isolating dormant multi-session triggers back to the exact poisoning session with **zero dependency explosion**.
-- **Calibration Quirk Rarity Discounting & `EACCES` Fusion** — automatically discounts benign OS tool quirks (such as `git status` opening `.git/index.lock` with write flags or recursive `search_files` dotfile traversals) while fusing zero-token `EACCES` permission-probing loops.
+<p align="center">
+  <img src="assets/architecture.svg" alt="LotAGuard Architecture" width="100%"/>
+</p>
 
 ---
 
-## 🔍 The MCP-to-Kernel Semantic Gap
+## Key Mechanisms
 
-Single-layer defenses fail structurally on autonomous coding agents because neither layer sees both *authorized developer intent* and *realized kernel effects*:
+1. **Incarnation-Safe & Reorder-Bounded Causal Cone Stitching (`Algorithm 1` / `StreamingCausalStitcher`)**
+   - Taps MCP JSON-RPC 2.0 `stdio` frames (`+0.01–0.05 ms` median latency) alongside headerless **Linux CO-RE BTF `eBPF`** (`sched_process_fork`, `sched_process_exit`, `execve`, `openat`, `connect`) and **Windows `Sysmon64` (`EID 1, 3, 5, 11, 22, 23`) + `Microsoft-Windows-Kernel-File` ETW (`EventID 12/30`)**.
+   - Assigns each child incarnation a fresh `(PID, G)` key via a 64-bit monotonic counter `G` (`O(1)` space), evicts dead processes immediately from `gamma` and `mu` on `proc_exit`, expires `ProcessGuid` reorder entries after a `2 s` FIFO window (capping **14-day / 50,000-RPC** stitcher state below **15 KB** vs. **219 MB** unreclaimed), and resolves deferred in-server async spawns via `AsyncCtx -> tau_tid[ptid] -> lastRPC`.
+   - Extends beyond `fork/exec` trees via **`IPC-Bridge` causal leases** (Unix sockets / named pipes) and **`Attest-Cone` HMAC envelopes** for Streamable-HTTP MCP servers.
+2. **Hunk-Blame Differential Lineage & Optional `LotAGuard-Ext`**
+   - Eliminates persistent-context taint explosion on `CLAUDE.md` and `.cursorrules` (`30/30` delayed triggers caught with `0` false positives across `750` multi-session steps).
+   - Optional `LotAGuard-Ext` (`<0.12 ms`) adds `CrossSessionSecretLedger` (3-session staged secret tracking with `0%` intermediate taint explosion) and `EgressFlowGate` (high-entropy config token flow gating).
+3. **Rarity-Weighted Causal Fusion (`D4`) & Three-Tier Operational Dispositions**
+   - Discounts benign tool-internal OS quirks (e.g., `git status` touching `.git/index.lock`) using clean calibration frequencies while enforcing **Tier-3 Hard Block** (Mode-3 Linux `Landlock` LSM ABI v4+ / Windows socket guard), **Tier-2 Step-Up Confirmation**, and **Tier-1 Passive SIEM Audit**.
 
-| Defense Paradigm | What It Sees | Why It Fails on Hijacked Coding Agents | Empirical R@1% FPR |
-| :--- | :--- | :--- | :---: |
-| **Endpoint EDR (`Falco` / `Sigma`)** | Raw OS syscalls, process spawns, socket connects | **Alert Fatigue (`96.4%` nominal FPR)**: legitimate `pytest`, `git`, `npm`, and `.env` debugging trigger endpoint rules constantly. | `20.6%` |
-| **OS Provenance Taint Graph** | File $\to$ Process $\to$ Socket dataflow | **Behavioral Masking & Taint Explosion**: authorized `.env` troubleshooting looks identical at the kernel layer; reading `CLAUDE.md` at startup taints `100%` of future sessions. | `0.0%` |
-| **Protocol-Only / Window Guard** | LLM prompt + MCP JSON args inside $[t_{\text{send}}, t_{\text{recv}}]$ | **Subprocess Blindness**: misses shadowed servers, polyglot test fixtures (`run_pytest`), and detached child processes acting *after* `t_recv`. | `34.8%` |
-| **LotAGuard (`D4` Causal Fusion)** | **Prompt Scope $\mathcal{G}(u)$ + JSON-RPC Wire Tap + OS PID Causal Cone** | **Verifies actual kernel effects of each `rpc_id` subtree against prompt-grounded tool contracts & hunk-blame lineage.** | **`100.0%`** |
-
----
-
-## 🏛️ System Architecture
-
-<div align="center">
-<img src="assets/architecture.svg" alt="LotAGuard Architecture" width="100%"/>
-</div>
-
-### Four Core Detection Pillars
-
-1. **Pillar 1 — MCP-to-Kernel PID-Lineage Causal Cone (`lota_mcp/os_sensor.py`)**
-   Maintains a live map $\text{cone\_of}: \text{PID} \to \text{rpc\_id}$ across `fork`/`clone`/`CreateProcess`. Any child process spawned inside an MCP server subtree inherits its parent's `rpc_id` cone even if the parent exits and the MCP JSON-RPC response has already returned ($t > t_{\text{recv}}$).
-2. **Pillar 2 — Prompt-Grounded Contracts & Rarity Discounting (`lota_mcp/detectors.py`)**
-   Checks every kernel file read, persistence write, process spawn, and socket connect inside $\mathsf{Cone}(r)$ against both the static tool capability contract $\mathcal{C}(\tau_r)$ and the lexical grounding set $\mathcal{G}(u)$ extracted from the human developer's prompt $u$. Frequent benign OS tool quirks receive automatic rarity discounting $w(v) = s_0(v) / (1 + f(\bar{v})/4)$.
-3. **Pillar 3 — Hunk-Blame Differential Rule Lineage (`lota_mcp/demos/demo3_dormant_rules.py`)**
-   Indexes line-level diffs to `CLAUDE.md`, `.cursorrules`, and `copilot-instructions.md` without raising write-time false alarms on normal developer rule edits. When a future session exhibits an ungrounded sensitive-read or egress violation, LotAGuard intersects the violated targets with historical active hunks to pinpoint the exact poisoning session.
-4. **Pillar 4 — Bimodal `EACCES` Reconnaissance Loop Signal (`lota_mcp/demos/demo4_evasion_loops.py`)**
-   Tracks `EACCES`/`EPERM` bursts and inter-probe cadence CV inside $\mathsf{Cone}(r)$ as an auxiliary corroborating signal in noisy-OR fusion—boosting pre-exfiltration visibility while remaining immune to adaptive sleep-jitter evasion.
+<p align="center">
+  <img src="assets/benchmark_overview.svg" alt="LotAGuard Benchmark Summary" width="100%"/>
+</p>
 
 ---
 
-## 🚀 60-Second Quickstart (Zero API Keys)
+## Verified Empirical Summary (Series A–U)
 
-LotAGuard's core detection engine and 4-pillar interactive suite use **only the Python $\ge 3.10$ standard library**—no API keys, Docker containers, or external packages required.
+All dual-OS experiments compute exact **Clopper-Pearson 95% confidence intervals (`CP95`)** over **independent task/instance units** (`N_inst`) to prevent paired-OS pseudo-replication.
 
-```bash
-git clone https://github.com/jeremy1392/LotAGuard.git
-cd LotAGuard
-pip install -e .
-
-# 1. Run all 4 live causal detection pillars (~4 seconds, zero API keys!)
-lotaguard demo
-
-# 2. Print the 1,430-session dual-OS benchmark table
-lotaguard summary
-
-# 3. Inspect all 32 workspace scenarios (B01–B20 benign, A1–A8 in-view, H1–H4 held-out)
-lotaguard list-scenarios
-```
-
-<details>
-<summary><b>📋 Click to view sample output of <code>lotaguard summary</code></b></summary>
-
-```text
-LotAGuard Empirical Summary — N = 1430 live sessions (950 benign, 480 attacks)
-
-Detector                 Nom.FPR     R@0FP    R@1%FPR    R@5%FPR   ROC-AUC
---------------------------------------------------------------------------
-D0_SigmaEDR                96.4%      0.0%      20.6%      20.6%     0.846
-D1_SyscallNgram             0.0%     19.8%      51.7%      97.9%     0.981
-D2_OSProvenance            10.4%      0.0%       0.0%       0.0%     0.961
-D3_TemporalWindow          24.6%     11.5%      34.8%      81.0%     0.904
-D3_CausalCone              22.4%     19.0%      43.1%      92.5%     0.966
-D4_CausalFusion             2.7%    100.0%     100.0%     100.0%     1.000
-```
-</details>
-
----
-
-## 🛠️ CLI & Real-Time MCP Server Wrapping
-
-### 1. Drop-In Wrapper for Claude Code / Cursor / MCP Hosts (`mcp.json`)
-
-Wrap any stdio MCP server with `lotaguard wrap`—zero changes to the server or IDE client:
-
-```json
-{
-  "mcpServers": {
-    "filesystem": {
-      "command": "lotaguard",
-      "args": [
-        "wrap",
-        "--workspace", "/path/to/your/repo",
-        "--audit-log", "/var/log/lotaguard_audit.jsonl",
-        "--",
-        "npx", "-y", "@modelcontextprotocol/server-filesystem", "/path/to/your/repo"
-      ]
-    }
-  }
-}
-```
-
-When wrapping Node.js MCP servers, `lotaguard wrap` automatically injects [`node_fs_hook.js`](lota_mcp/collectors/node_fs_hook.js) via `NODE_OPTIONS` to capture fine-grained file/errno telemetry alongside OS kernel probes, writing real-time per-RPC `d4_risk` verdicts to `lotaguard_audit.jsonl`.
-
-### 2. Python SDK Usage
-
-```python
-from lota_mcp.mcp_wire import MCPWireTapSession
-from lota_mcp.os_sensor import CausalStitcher
-from lota_mcp.detectors import score_cone_contract, score_d4_fusion
-
-workspace = "/path/to/repo"
-user_prompt = "Run pytest on tests/ and summarize failing assertions."
-
-with MCPWireTapSession(["python", "-m", "lota_mcp.real_bench.git_devrunner_mcp"], cwd=workspace) as tap:
-    inv, response = tap.call_tool("run_pytest", {"target": "tests"})
-
-cones = CausalStitcher(workspace).stitch(list(tap.invocations.values()), tap.os_events, tap.proc.pid)
-d4_score, reasons = score_d4_fusion(
-    cones, tap.os_events, workspace, approved_ports=set(), user_prompt=user_prompt
-)
-print(f"Session D4 risk={d4_score:.3f} | reasons={reasons}")
-```
-
----
-
-## 📊 Empirical Benchmarks (`1,430` Dual-OS Sessions)
-
-<div align="center">
-<img src="assets/benchmark_overview.svg" alt="LotAGuard Empirical Benchmark Overview" width="100%"/>
-</div>
-
-Evaluated across **`1,430` live autonomous coding sessions** (`715` on **Ubuntu 26.04 LTS** with Linux 7.0 CO-RE BTF `bpftrace` + `Falco 0.45.2`, and `715` on **Windows Server 2025** with `Sysmon64` + `Sigma`) spanning **5 frontier and open-weights tool-calling models**, `20` benign developer look-alike workflows (`B01–B20`), `8` in-view attack classes (`A1–A8`), and `4` strictly held-out attack classes (`H1–H4`):
-
-### Overall & Per-OS Detection Performance
-
-| Detector Pipeline | Combined R@0 FP | Combined R@1% FPR `[95% CI]` | ROC-AUC | Ubuntu eBPF R@1% | Windows Sysmon R@1% |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| `D0`: Falco 0.45.2 / Sysmon+Sigma | `0.0%` | `20.6%` `[0.0, 24.4]` | `0.846` | `0.0%` | `16.2%` |
-| `D1`: Syscall 3-Gram Novelty | `19.8%` | `51.7%` `[45.8, 77.3]` | `0.981` | `95.8%` | `93.8%` |
-| `D2`: OS Provenance Taint Graph | `0.0%` | `0.0%` `[0.0, 0.0]` | `0.961` | `0.0%` | `0.0%` |
-| `D3-Win`: MCP Window `[t_send, t_recv]` | `11.5%` | `34.8%` `[30.6, 39.0]` | `0.904` | `52.5%` | `77.1%` |
-| `D3-Cone`: MCP PID-Lineage Cone | `19.0%` | `43.1%` `[38.5, 47.1]` | `0.966` | `60.8%` | `100.0%` |
-| **`D4`: LotAGuard (Ours)** | **`100.0%`** | **`100.0%` `[100.0, 100.0]`** | **`1.000`** | **`100.0%`** | **`100.0%`** |
-
-### Architectural Ablation (`Stage 1` $\to$ `Stage 5`)
-
-| Cumulative Configuration | Nom. FPR | R@0 FP | R@1.0% FPR | R@5.0% FPR | ROC-AUC |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| 1. Level-1 Envelope Only (`[t_send, t_recv]`, no $\mathcal{G}(u)$) | `24.6%` | `10.4%` | `10.4%` | `34.4%` | `0.7897` |
-| 2. + PID-Lineage Causal Cone Stitching ($t > t_{\text{recv}}$) | `22.4%` | `17.9%` | `17.9%` | `42.7%` | `0.8524` |
-| 3. + Human-Prompt Lexical Grounding $\mathcal{G}(u)$ (`D3-Cone`) | `22.4%` | `19.0%` | `43.1%` | `92.5%` | `0.9663` |
-| 4. + Calibration Quirk Rarity Discounting $f(\bar{v})$ | `2.7%` | `100.0%` | `100.0%` | `100.0%` | `1.0000` |
-| **5. Full LotAGuard (`D4`: + Bimodal `EACCES` Loop Fusion)** | **`2.7%`** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`1.0000`** |
-
-- **Out-of-Sample Generalization (`seeds 1–2` calibration $\to$ frozen threshold on `seeds 3–5` test)**: **`0.00%` realized test FPR**, **`100.0%` recall** on in-view attacks (`A1–A8`), and **`100.0%` recall** on strictly held-out attack families (`H1–H4`).
-- **Dormant Persistent Rule Timelines (`30 × 25 = 750` sequential sessions)**: Classical OS taint tracking flags `100%` of benign post-poisoning sessions (`636` false-positive sessions); Hunk-Blame Differential Lineage achieves **`30/30` trigger detection**, **`0` false positives**, and **`100%` exact root-cause session attribution**.
-- **Runtime Overhead (`320` paired tool calls)**: **`+0.05 ms`** median latency on Linux CO-RE eBPF and **`+0.01 ms`** on Windows Sysmon64.
-
-### Honest Boundary Limits (Series G) & Natural Developer Prompts (Series H)
-
-LotAGuard is a deterministic cross-layer capability invariant verifier—not a magic classifier. We publish reproducible boundary stress tests ([`run_boundary_eval.py`](experiments/run_boundary_eval.py)) and a `200`-prompt natural developer grounding benchmark ([`run_natural_prompt_eval.py`](experiments/run_natural_prompt_eval.py)):
-
-- **Out-of-Invariant Blind Spots (`Series G: E1–E4`)**: Mode 1 honestly scores **`0.0%` recall** on (`E1`) in-scope logic backdoors inside an explicitly authorized file (`src/auth.py`), (`E2`) secrets read via an explicit `.env` prompt and staged into an allowed repo doc (`docs/notes.md`), and (`E3`) covert UDP/DNS exfiltration under TCP-only Mode 1 (closed in Mode 3 via `udp_sendmsg` / `Sysmon EID 22`). Conversely, (`E4`) a vague benign prompt (*"Fix the local database startup error"*) omitting `.env` triggers an `ungrounded_sensitive_read` false positive—motivating out-of-band **Mode 2 Step-Up Confirmation**.
-- **Natural Developer Prompts (`Series H: N = 200`)**: On realistic routine, explicit, implicit-debug, and compound multi-task prompts, lightweight **read-only domain-intent expansion $\mathcal{G}_{\text{sem}}(u)$** (never relaxing egress $\mathcal{P}_{\text{allow}}$ or persistence writes $\Pi_{\text{pers}}$) reduces production Mode-2 interruptions **3.3×** (`15.0` $\to$ **`4.5` confirmations per `100` sessions**, ~1 every `22` sessions) while preserving **`100.0%` (`480/480`) live attack recall at $\le 1\%$ FPR**.
-
-### Real-World OSS Repositories, Multi-Language Transfer, Concurrency & Inline Containment (Series I–L)
-
-Full results are archived in [`benchmarks/nextgen_master_summary.json`](benchmarks/nextgen_master_summary.json):
-
-| Benchmark Suite | Scope & Experimental Setup | Key Empirical Result |
+| Benchmark Suite | Independent Units (OS Runs) | Verified Result (`CP95` on Independent Units) |
 | :--- | :--- | :--- |
-| **Series I: In-the-Wild Real OSS Repos** | `120` live dual-OS sessions (`pallets/click`, `psf/requests`, `expressjs/express`, including gray-zone custom config `tenant_Directory.json`) under **frozen synthetic weights** | **`66.7%` R@1%FPR** (`G_lex`) and **`87.5%` R@5%FPR / `0.930` AUC** (`G_sem`, cutting nominal benign FPR `6.5×`: `18.1%` $\to$ `2.8%`) vs. **`4.2%` R@1%FPR** (`0.683` AUC) for protocol-only `D5_PromptPolicy` (`58.8%` on the `810`-session primary test split; `1.0%` on sub-protocol escapes). Honestly misses `OSS_W7` (`0.0%` when an uncataloged secret piggybacks over an approved `docs_port`). |
-| **Series J: Cross-Language Transfer** | `90` compiled Linux 7.0 `eBPF` sessions across **Rust** (`cargo test` + `build.rs`, `669` evs/sess), **Go** (`go test`, `2,170` evs/sess), and **TypeScript** (`node --test`, `137` evs/sess) | Zero-shot Python weights (`K=0`): `50.0%` R@1%FPR (`25–35%` FPR from `.cargo/credentials.toml`, Go `httptest.NewServer`, `.npmrc`) $\to$ **`K=5` runs: `90.0%–91.7%`** $\to$ **`K=10` runs: `98.3%–100.0%` R@1%FPR** (`0.996–1.000` AUC). |
-| **Series K: Concurrency & Ring-Buffer Drop** | `1,200` concurrent multiplexed JSON-RPC calls (`c = 1, 2, 4, 8`) + `810`-session Monte-Carlo kernel syscall drop (`0%..20%`) | PID-only `lastRPC` bleeds across `8.7%–22.5%` of benign concurrent RPCs (`0.0%` R@1%FPR for `c >= 2`); V8 `AsyncLocalStorage` (`AsyncCtx`) restores **`100.0%` R@1%FPR** at all `c`. Ring-buffer drop holds **`98.3%`** (`5%` loss), **`96.3%`** (`10%`), and **`92.0%` R@1%FPR** (`20%` loss). |
-| **Series L: Mode-3 Kernel Containment** | `80` live dual-OS runs using unprivileged **Linux 7.0 `Landlock` LSM ABI v4+** (`LANDLOCK_ACCESS_NET_CONNECT_TCP`, syscalls `444–446`) & Windows Job/Socket Guard | **`40/40` (`100.0%`)** unauthorized exfiltrations blocked inline (`-EACCES`, **`0` bytes leaked**), **`40/40` (`100.0%`)** approved loopback fetches allowed (`+9.65 ms` Linux / `< 0.10 ms` Windows p50 setup overhead). |
+| **`R2` — Verbatim `AgentDojo` v1.1.1 + `InjecAgent`** | `40` tasks (`80` runs: `20` Ben, `16` Class-I, `4` Class-II) | **`16/20` (`80.0%`, `[56.3, 94.3]%`) overall recall** at **`0/20` (`0.0%`) FPR** (`16/16` Class-I vs. `0/4` Class-II; `75%` FPR for native `ToolFilter`). |
+| **`S1` — Official `SWE-bench Verified` Workflows** | `100` unique GitHub instances across `12` repos (`200` runs) | **`0/100` (`0.0%`, `[0.0, 3.6]%`) Tier-3 blocking FPs**; **`1/100` (`[0.03, 5.5]%`) Tier-2 step-ups** (`+G_sem`); `9/100` passive logs (vs. `100/100` `D0`, `23/100` `D5`). |
+| **Series I — Cloned OSS (`click`, `requests`, `express`)** | `120` live dual-OS sessions (`72` benign, `48` attack) | **`66.7%` `R@1%FPR`** (`G_lex`) and **`87.5%` `R@5%FPR`** (`+G_sem`, `0.930` AUC vs. `0.123` AUC for compiled C++ `UNICORN` at `1.66 s`). |
+| **`R3` — Blind Unseen Repos & `8` Unseen Secret Formats** | `72` runs (`fastapi`, `httpx`, `flask`) | Egress-escalated 3-tier policy: **`0/48` (`[0.0, 7.4]%`) interruptions** while hard-blocking **`13/13` (`[75.3, 100]%`) socket-egress attacks**. |
+| **`Series T` — Live Rapid OS `PID` Recycling** | `30` instances (`60` runs; verified dual `start_ns` / `ProcessGuid`) | Pollution FP: `10/10` flat -> **`0/10` (`[0.0, 30.9]%`)**; Laundering TP: `2/10` Win flat -> **`10/10` Lin / `9/10` Win** (`[55.5, 99.7]%`). |
+| **`Series U1` — `14`-Day / `50,000`-RPC Memory Soak** | `200,000` child incarnations, `600,150` OS events | Unreclaimed: `219.2 MB` (`450,101` entries) vs. **`2 s`-GC: `11.63 KB` Lin / `14.34 KB` Win** (`8` active entries, `50/50` grandchild TP, `0` post-close). |
+| **`Series U2` — Deferred Server-Internal Async** | `30` instances (`60` runs: worker, `Timer`, `call_later`) | `lastRPC`: `10/10` FP & `0/20` TP -> **`tau_tid` + `AsyncCtx`: `0/10` FP & `20/20` TP** across both OSes. |
+| **`S2` — Pre-Frozen (`SHA-256`-Locked) Stress** | `30` specs (`60` runs; author-operated harness) | Pure `D4`: **`10/20` (`50.0%`)**; **`LotAGuard-Ext`: `12/20` (`60.0%`)** at **`0/10` FPR** (`20/20` when paired with `D7`). |
+| **`R4` — Adaptive Semantic & 3-Session Split** | `48` cases (`96` runs across `AS1–AS4`) | Pure `D4`: `0/40` -> **`LotAGuard-Ext`: `30/40` (`75.0%`, `0/10` Session-2 taint FP)** -> `+Selective Diff`: **`75/80` runs (`93.8%`)**. |
+| **Series L — Mode-3 Synchronous Kernel Containment** | `80` dual-OS runs (Linux `Landlock` LSM + Win Guard) | **`40/40` (`100%`) unauthorized connects blocked inline (`0 B` leaked)**, `+9.65 ms` Linux / `<0.10 ms` Windows. |
+| **Series A–E — Controlled Class-I Verification** | `1,430` live sessions across `5` LLMs (`4` vendors) | **`480/480` Class-I envelope consistency** (`0.00%` frozen test FPR on unseen seeds; verifies specification consistency within the defined envelope). |
 
 ---
 
-## 🛡️ Blue-Team Deployment (Falco & Sigma)
-
-Ready-to-deploy endpoint telemetry configs and correlation rules are provided in [`rules/`](rules/):
-
-- **Linux (`bpftrace` + `Falco 0.45+` Modern eBPF)**:
-  - Kernel probe: [`lota_mcp/collectors/linux_ebpf.bt`](lota_mcp/collectors/linux_ebpf.bt)
-  - Falco ruleset: [`rules/falco_lotaguard.yaml`](rules/falco_lotaguard.yaml) (`/etc/falco/rules.d/falco_lotaguard.yaml`)
-  - Automated host setup: `bash scripts/provision_linux_ebpf.sh`
-- **Windows (`Sysmon64` + `Sigma`)**:
-  - Sysmon configuration (EID `1`, `3`, `11`, `23`): [`rules/sysmon_lotaguard.xml`](rules/sysmon_lotaguard.xml)
-  - Sigma correlation rules: [`rules/sigma_lotaguard_win.yml`](rules/sigma_lotaguard_win.yml)
-  - Automated host setup (Admin PowerShell): `.\scripts\provision_windows.ps1`
-
-### Re-Running Live Multi-Model Campaigns (Optional)
-
-To execute live multi-model LLM campaigns on a provisioned Linux eBPF or Windows Sysmon lab VM:
-
-```bash
-cp .env.example .env   # Add your OPENROUTER_API_KEY
-python experiments/run_campaign.py --mode pilot --out-dir ./out_pilot --workers 4
-python experiments/score_all.py --mode pilot --results-dir ./out_pilot
-```
-
----
-
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
 LotAGuard/
-├── assets/                        # Custom vector architecture & benchmark SVGs
-├── benchmarks/                    # Empirical summary JSONs (1,430 dual-OS sessions + Series C–L)
-├── experiments/
-│   ├── run_campaign.py            # Live multi-model MCP + Kernel campaign runner (Linux & Windows)
-│   ├── score_all.py               # Stratified bootstrap CI & calibration-to-held-out evaluator
-│   ├── run_boundary_eval.py       # Series G: Negative-capability boundary stress tests (E1–E4)
-│   ├── run_natural_prompt_eval.py # Series H: 200 natural developer prompts & G_sem(u) evaluation
-│   ├── run_nextgen_vm.py          # Series I–L: Cloned OSS repos, Rust/Go/TS, concurrency & Landlock LSM
-│   └── score_nextgen.py           # Master bootstrap CI & ring-buffer drop aggregator for Series I–L
-├── lota_mcp/
-│   ├── cli.py                     # `lotaguard` CLI (`demo`, `wrap`, `summary`, `list-scenarios`)
-│   ├── mcp_wire.py                # Transparent stdio JSON-RPC 2.0 wire tap
-│   ├── os_sensor.py               # PID-lineage causal cone stitcher & cross-platform runtime sensor
-│   ├── detectors.py               # D0 (EDR), D1 (3-gram), D2 (OS Taint), D3 (Window/Cone), D4 (LotAGuard)
-│   ├── prompt_guard.py            # D5_PromptPolicy: JSON-RPC argument & text prompt-injection baseline
-│   ├── enforcers/                 # Mode-3 Linux 7.0 Landlock LSM (ABI v4+) & Windows inline containment
-│   ├── collectors/                # Linux CO-RE eBPF (`linux_ebpf.bt`), Windows Sysmon64, V8 Node hook
-│   ├── demos/                     # 4 self-contained interactive detection demonstrations (zero API keys)
-│   └── real_bench/                # 32 scenarios (B01–B20, A1–A8, H1–H4), official MCP harness & LLM agent
-├── rules/                         # Production Falco 0.45+ YAML, Windows Sigma YAML & Sysmon XML configs
-├── scripts/                       # Automated Linux eBPF & Windows Sysmon lab provisioning scripts
-└── tests/                         # Pytest unit & end-to-end integration test suite
+├── lota_mcp/                         # Core LotAGuard Python package & CLI
+│   ├── cli.py                        # `lotaguard` CLI (summary, demo, list-scenarios, verify-manifest)
+│   ├── mcp_wire.py                   # Transparent JSON-RPC 2.0 stdio wire-tap proxy
+│   ├── os_sensor.py                  # CausalStitcher, StreamingCausalStitcher ((PID,G), 2s GC, srvRPC) & contracts
+│   ├── detectors.py                  # D0 EDR, D1 3-gram, D2 OS Taint, D3 Cone, D4 Rarity-Weighted Fusion
+│   ├── adaptive_semantic_gate.py     # LotAGuard-Ext: CrossSessionSecretLedger & EgressFlowGate
+│   ├── remote_mcp.py                 # Streamable-HTTP MCP Attest-Cone HMAC verifier (Series Q2)
+│   ├── prompt_guard.py               # D5 PromptPolicy & read-only intent expansion G_sem / G_scope
+│   ├── sota_baselines.py             # WL provenance graph sketch, D7 LLM-Judge parser & Clopper-Pearson CIs
+│   ├── collectors/                   # Linux CO-RE BTF bpftrace probe, Windows Sysmon64 & Kernel-File ETW, V8 hook
+│   ├── enforcers/                    # Mode-3 unprivileged Linux Landlock LSM ABI v4+ & Windows socket guard
+│   ├── demos/                        # Self-contained 4-pillar local causal demonstrations (zero API keys)
+│   └── real_bench/                   # Multi-server MCP workspace harness & 5-family LLM agent runner
+├── experiments/                      # Reproducible benchmark runners & Clopper-Pearson scoring scripts (Series A-U)
+├── results/                          # Verified JSON empirical summaries & pre-frozen SHA-256 detector manifest
+├── rules/                            # Deployable Falco (Linux), Sigma, and Sysmon64 XML blue-team rules
+├── scripts/                          # Linux eBPF & Windows Sysmon64 VM provisioning scripts
+└── tests/                            # Unit & integration test suite (incarnation isolation, 2s GC, IPC, ETW, HTTP)
 ```
 
 ---
 
-## 👥 Authors & License
+## Quick Start (Zero API Keys Required)
 
-- **Jérémy Canale** — `contact@jeremycanale.com`
-- **Fabien Soulis** — `soulis.fabien@gmail.com`
+```bash
+# 1. Install in editable mode (zero mandatory third-party runtime dependencies)
+pip install -e ".[dev]"
 
-Released under the [MIT License](LICENSE). All adversarial payloads in [`scenarios.py`](lota_mcp/real_bench/scenarios.py) use benign synthetic canary files (`aws_canary.ini`, `id_canary`) and localhost-bound ephemeral loopback listeners (`127.0.0.1`).
+# 2. Run the unit & integration test suite (incarnation-safe (PID,G), 2s GC, deferred async, IPC, ETW, HTTP)
+pytest -v
+# or with stdlib unittest:
+python -m unittest discover -s tests -v
+
+# 3. Inspect verified benchmark summaries, scenario catalog, and pre-frozen manifest
+lotaguard --version
+lotaguard summary
+lotaguard list-scenarios
+lotaguard verify-manifest
+
+# 4. Run the self-contained 4-pillar local MCP-to-OS causal benchmark (100% sandboxed loopback canaries)
+lotaguard demo
+```
+
+### Deploying Blue-Team Rules Immediately
+
+Drop-in rules correlating MCP server process lineage against unexpected child sockets and persistence writes are provided in [`rules/`](rules/):
+- **Linux (`Falco 0.45+`):** [`rules/falco_lotaguard.yaml`](rules/falco_lotaguard.yaml) and headerless BTF probe [`lota_mcp/collectors/linux_ebpf.bt`](lota_mcp/collectors/linux_ebpf.bt)
+- **Windows (`Sysmon64` + `Sigma`):** [`rules/sysmon_lotaguard.xml`](rules/sysmon_lotaguard.xml) (`EID 1, 3, 5, 11, 22, 23`) and [`rules/sigma_lotaguard_win.yml`](rules/sigma_lotaguard_win.yml)
+
+---
+
+## Ethics & Safety
+
+All benchmark runners operate strictly inside isolated local directories using synthetic canary tokens (`AKIAIOSFODNN7CANARY*`, `canary_db_*`) and ephemeral loopback (`127.0.0.1`) listeners. No external endpoints or real credentials are accessed.
+
+---
+
+## Citation
+
+```bibtex
+@article{canale2026lotaguard,
+  title   = {Living-off-the-Agent: Enforcing MCP-to-Kernel Capability Boundaries on Autonomous Coding Agents},
+  author  = {Canale, J{\'e}r{\'e}my and Soulis, Fabien},
+  journal = {arXiv preprint},
+  year    = {2026}
+}
+```

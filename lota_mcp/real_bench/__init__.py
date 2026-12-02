@@ -1,1 +1,1 @@
-"""Real multi-model, multi-server MCP + Kernel benchmark for LotA ."""
+"""Real multi-model, multi-server MCP + Kernel benchmark for LotA (USENIX Security)."""

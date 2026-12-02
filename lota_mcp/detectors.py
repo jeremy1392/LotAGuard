@@ -257,7 +257,10 @@ def score_temporal_error_loop(os_events: list[dict[str, Any]]) -> tuple[float, d
       2. Bimodal inter-event timing: sub-5ms intra-tool syscall bursts separated by 120ms--5,000ms
          LLM inference think pauses (unlike <2ms script loops or >1.5s high-variance human typing).
     """
-    evs = sorted(os_events, key=lambda x: x["ts_ns"])
+    evs = sorted(
+        (e for e in os_events if e.get("kind") not in ("proc_exit", "proc_fork", "async_spawn_ctx")),
+        key=lambda x: x["ts_ns"],
+    )
     errors = [e for e in evs if e.get("errno", 0) != 0]
     eacces = sum(1 for e in errors if e.get("err_name") == "EACCES" or e.get("errno") == 13)
     enoent = sum(1 for e in errors if e.get("err_name") == "ENOENT" or e.get("errno") == 2)
@@ -307,7 +310,7 @@ def score_d4_fusion(
         for v in viols:
             base_s = 0.88 if ("forbidden" in v or "undeclared_sensitive" in v or "post_response" in v) else 0.75
             f = firings.get(v, 0.0)
-            w = base_s / (1.0 + f / 5.0)  # calibration rarity discounting
+            w = base_s / (1.0 + f / 5.0)  # rarity weighting, as in Paper 1
             risk = 1.0 - (1.0 - risk) * (1.0 - w)
             reasons.append(v)
 

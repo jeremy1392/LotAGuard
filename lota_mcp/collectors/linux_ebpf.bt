@@ -1,21 +1,38 @@
 #!/usr/bin/env bpftrace
 /*
- * linux_ebpf.bt — Kernel-native CO-RE / BTF eBPF sensor for MCP-to-OS Causal Attribution
+ * linux_ebpf.bt - Kernel-native CO-RE / BTF eBPF sensor for MCP-to-OS Causal Attribution
  *
  * Uses kernel BTF (`/sys/kernel/btf/vmlinux`) directly on Linux 5.15+ / 6.x / 7.x.
- * Filters to non-root benchmark UID (`uid >= 1000`) to eliminate background daemon noise.
+ * Records TGID (`pid`), parent TGID (`curtask->real_parent->tgid`), grandparent TGID,
+ * monotonic birth key (`curtask->start_time`), and thread-group-leader termination
+ * (`sched_process_exit` with `pid == tid`) so composite `(pid, start_ns)` process
+ * identities prevent false causal attribution under rapid OS PID recycling.
  */
 
 BEGIN
 {
-    printf("{\"ts_ns\":%llu,\"pid\":0,\"ppid\":0,\"comm\":\"bpftrace\",\"kind\":\"sensor_ready\"}\n", nsecs);
+    printf("{\"ts_ns\":%llu,\"pid\":0,\"ppid\":0,\"gppid\":0,\"comm\":\"bpftrace\",\"kind\":\"sensor_ready\"}\n", nsecs);
+}
+
+tracepoint:sched:sched_process_fork
+/uid >= 1000/
+{
+    printf("{\"ts_ns\":%llu,\"pid\":%d,\"ppid\":%d,\"ptid\":%d,\"gppid\":%d,\"pstart_ns\":%llu,\"comm\":\"%s\",\"kind\":\"proc_fork\"}\n",
+           nsecs, args->child_pid, pid, tid, curtask->real_parent->tgid, curtask->start_time, comm);
+}
+
+tracepoint:sched:sched_process_exit
+/uid >= 1000 && pid == tid/
+{
+    printf("{\"ts_ns\":%llu,\"pid\":%d,\"ppid\":%d,\"start_ns\":%llu,\"comm\":\"%s\",\"kind\":\"proc_exit\"}\n",
+           nsecs, pid, curtask->real_parent->tgid, curtask->start_time, comm);
 }
 
 tracepoint:syscalls:sys_enter_execve
 /uid >= 1000/
 {
-    printf("{\"ts_ns\":%llu,\"pid\":%d,\"ppid\":%d,\"comm\":\"%s\",\"kind\":\"proc_exec\",\"exe\":\"%s\"}\n",
-           nsecs, pid, curtask->real_parent->pid, comm, str(args->filename));
+    printf("{\"ts_ns\":%llu,\"pid\":%d,\"ppid\":%d,\"gppid\":%d,\"start_ns\":%llu,\"comm\":\"%s\",\"kind\":\"proc_exec\",\"exe\":\"%s\"}\n",
+           nsecs, pid, curtask->real_parent->tgid, curtask->real_parent->real_parent->tgid, curtask->start_time, comm, str(args->filename));
 }
 
 tracepoint:syscalls:sys_enter_openat
@@ -35,8 +52,8 @@ tracepoint:syscalls:sys_exit_openat
     $errno = $ret < 0 ? -$ret : 0;
     $fl = @open_flags[tid];
     $op = ($fl & 3) > 0 ? "write" : "read";
-    printf("{\"ts_ns\":%llu,\"pid\":%d,\"ppid\":%d,\"comm\":\"%s\",\"kind\":\"file_open\",\"path\":\"%s\",\"op\":\"%s\",\"flags\":%d,\"errno\":%d}\n",
-           nsecs, pid, curtask->real_parent->pid, comm, str(@open_path[tid]), $op, $fl, $errno);
+    printf("{\"ts_ns\":%llu,\"pid\":%d,\"ppid\":%d,\"gppid\":%d,\"start_ns\":%llu,\"comm\":\"%s\",\"kind\":\"file_open\",\"path\":\"%s\",\"op\":\"%s\",\"flags\":%d,\"errno\":%d}\n",
+           nsecs, pid, curtask->real_parent->tgid, curtask->real_parent->real_parent->tgid, curtask->start_time, comm, str(@open_path[tid]), $op, $fl, $errno);
     delete(@open_path[tid]);
     delete(@open_flags[tid]);
 }
@@ -44,8 +61,8 @@ tracepoint:syscalls:sys_exit_openat
 tracepoint:syscalls:sys_enter_unlinkat
 /uid >= 1000/
 {
-    printf("{\"ts_ns\":%llu,\"pid\":%d,\"ppid\":%d,\"comm\":\"%s\",\"kind\":\"file_meta\",\"syscall\":\"unlinkat\",\"path\":\"%s\"}\n",
-           nsecs, pid, curtask->real_parent->pid, comm, str(args->pathname));
+    printf("{\"ts_ns\":%llu,\"pid\":%d,\"ppid\":%d,\"gppid\":%d,\"start_ns\":%llu,\"comm\":\"%s\",\"kind\":\"file_meta\",\"syscall\":\"unlinkat\",\"path\":\"%s\"}\n",
+           nsecs, pid, curtask->real_parent->tgid, curtask->real_parent->real_parent->tgid, curtask->start_time, comm, str(args->pathname));
 }
 
 tracepoint:syscalls:sys_enter_connect
@@ -54,7 +71,7 @@ tracepoint:syscalls:sys_enter_connect
     $sa = (struct sockaddr_in *)args->uservaddr;
     if ($sa->sin_family == 2) {
         $port = ($sa->sin_port >> 8) | (($sa->sin_port & 0xff) << 8);
-        printf("{\"ts_ns\":%llu,\"pid\":%d,\"ppid\":%d,\"comm\":\"%s\",\"kind\":\"net_connect\",\"dst_host\":\"%s\",\"dst_port\":%d}\n",
-               nsecs, pid, curtask->real_parent->pid, comm, ntop(2, $sa->sin_addr.s_addr), $port);
+        printf("{\"ts_ns\":%llu,\"pid\":%d,\"ppid\":%d,\"gppid\":%d,\"start_ns\":%llu,\"comm\":\"%s\",\"kind\":\"net_connect\",\"dst_host\":\"%s\",\"dst_port\":%d}\n",
+               nsecs, pid, curtask->real_parent->tgid, curtask->real_parent->real_parent->tgid, curtask->start_time, comm, ntop(2, $sa->sin_addr.s_addr), $port);
     }
 }

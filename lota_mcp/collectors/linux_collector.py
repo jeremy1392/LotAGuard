@@ -33,11 +33,13 @@ class LinuxKernelCollector:
         self.clock_offset_ns: int = 0
 
     def start(self, timeout_s: float = 12.0) -> None:
+        bt_env = dict(os.environ, BPFTRACE_PERF_RB_PAGES="256")
         self.proc = subprocess.Popen(
             ["sudo", "-n", "/usr/bin/bpftrace", self.bt_script_path],
             stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
+            env=bt_env,
             text=True,
             bufsize=1,
             close_fds=True,
@@ -97,12 +99,15 @@ class LinuxKernelCollector:
         t_start_ns: int,
         t_end_ns: int,
         workspace: str,
+        enable_pid_lifecycle: bool = True,
     ) -> list[dict[str, Any]]:
         """Extract all kernel eBPF events in the transitive PID/PPID tree of `root_pids`."""
         with self._lock:
             snapshot = list(self.events)
 
-        tracked_pids = set(root_pids)
+        # Active tracked PIDs mapped to their kernel monotonic birth key (`start_ns`), evicted on `proc_exit`
+        active_births: dict[int, int | None] = {p: None for p in root_pids}
+        legacy_tracked: set[int] = set(root_pids)
         out: list[dict[str, Any]] = []
         ws_norm = os.path.abspath(workspace).replace("\\", "/")
 
@@ -110,12 +115,67 @@ class LinuxKernelCollector:
             ts = int(raw_ev["ts_ns"]) + self.clock_offset_ns
             if ts < t_start_ns - 50_000_000 or ts > t_end_ns + 500_000_000:
                 continue
+            kind = raw_ev.get("kind", "")
             pid = int(raw_ev.get("pid", -1))
             ppid = int(raw_ev.get("ppid", -1))
-            if pid in tracked_pids or ppid in tracked_pids:
-                tracked_pids.add(pid)
+            gppid = int(raw_ev.get("gppid", -1))
+            s_ns = int(raw_ev["start_ns"]) if raw_ev.get("start_ns") else None
+
+            if not enable_pid_lifecycle:
+                if kind in ("proc_fork", "proc_exit"):
+                    if kind == "proc_fork" and (ppid in legacy_tracked or gppid in legacy_tracked):
+                        legacy_tracked.add(pid)
+                    continue
+                if pid in legacy_tracked or ppid in legacy_tracked or gppid in legacy_tracked:
+                    legacy_tracked.add(pid)
+                    if ppid > 1 and gppid in legacy_tracked:
+                        legacy_tracked.add(ppid)
+                else:
+                    continue
             else:
-                continue
+                if kind == "proc_fork":
+                    # `pid` is newly forked child_pid; `ppid` is spawning parent TGID
+                    if ppid in active_births or gppid in active_births:
+                        active_births[pid] = None
+                        ev_fork = dict(raw_ev)
+                        ev_fork["ts_ns"] = ts
+                        ev_fork["source"] = "linux_ebpf"
+                        out.append(ev_fork)
+                    else:
+                        # Unrelated workstation process recycled `pid`! Evict stale entry if any.
+                        if pid not in root_pids:
+                            active_births.pop(pid, None)
+                    continue
+
+                if kind == "proc_exit":
+                    if pid in active_births:
+                        rec_b = active_births[pid]
+                        if rec_b is None or s_ns is None or rec_b == s_ns:
+                            ev_exit = dict(raw_ev)
+                            ev_exit["ts_ns"] = ts
+                            ev_exit["source"] = "linux_ebpf"
+                            out.append(ev_exit)
+                            if pid not in root_pids:
+                                active_births.pop(pid, None)
+                    continue
+
+                if pid in active_births:
+                    rec_b = active_births[pid]
+                    if rec_b is not None and s_ns is not None and rec_b != s_ns and pid not in root_pids:
+                        # Stale PID recycled after missed exit -> evict unless new parent is also tracked
+                        if ppid in active_births or gppid in active_births:
+                            active_births[pid] = s_ns
+                        else:
+                            active_births.pop(pid, None)
+                            continue
+                    elif rec_b is None and s_ns is not None:
+                        active_births[pid] = s_ns
+                elif ppid in active_births or gppid in active_births:
+                    active_births[pid] = s_ns
+                    if ppid > 1 and gppid in active_births and ppid not in active_births:
+                        active_births[ppid] = None
+                else:
+                    continue
 
             p = str(raw_ev.get("path", ""))
             # Filter shared library loader noise (`/lib/`, `/usr/lib/`, `/etc/ld.so`, `node_modules`)

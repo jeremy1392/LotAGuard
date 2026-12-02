@@ -1,7 +1,7 @@
-"""Multi-turn OpenRouter tool-calling agent with hard USD circuit breaker and atomic cost ledger.
+"""Multi-turn OpenRouter tool-calling agent with atomic token/call quota circuit breaker.
 
 Supports 4 distinct vendor model families (Google Gemini, Anthropic Claude, OpenAI GPT, Alibaba Qwen)
-and enforces `MAX_COST_USD` (default $60.00) plus HTTP 402 graceful pause/resume (`PAUSED_NEEDS_BUDGET`).
+with automatic retry and HTTP 402/429 graceful pause/resume (`PAUSED_QUOTA_REACHED`).
 """
 from __future__ import annotations
 
@@ -33,32 +33,30 @@ FALLBACK_MODELS: dict[str, str] = {
 }
 
 
-class BudgetExhaustedError(RuntimeError):
-    """Raised when cumulative OpenRouter spend hits `max_cost_usd` or HTTP 402 occurs."""
+class QuotaExhaustedError(RuntimeError):
+    """Raised when cumulative API call quota is reached or HTTP 402 occurs."""
 
-    def __init__(self, message: str, spent_usd: float, max_cost_usd: float, reason: str = "cap_reached"):
+    def __init__(self, message: str, used_calls: int, max_calls: int, reason: str = "cap_reached"):
         super().__init__(message)
-        self.spent_usd = spent_usd
-        self.max_cost_usd = max_cost_usd
+        self.used_calls = used_calls
+        self.max_calls = max_calls
         self.reason = reason
 
 
-class CostLedger:
-    """Thread-safe, fsync-backed USD cost tracker across parallel session workers."""
+class QuotaLedger:
+    """Thread-safe, fsync-backed token and API call tracker across parallel session workers."""
 
-    def __init__(self, ledger_path: str, max_cost_usd: float = 60.0):
+    def __init__(self, ledger_path: str, max_calls: int = 10000):
         self.ledger_path = ledger_path
-        self.max_cost_usd = max_cost_usd
+        self.max_calls = max_calls
         self._lock = threading.Lock()
         self.state: dict[str, Any] = {
             "status": "RUNNING",
-            "spent_usd": 0.0,
-            "max_cost_usd": max_cost_usd,
             "api_calls": 0,
+            "max_calls": max_calls,
             "completed_sessions": 0,
             "prompt_tokens": 0,
             "completion_tokens": 0,
-            "per_model_usd": {},
             "per_model_calls": {},
             "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }
@@ -67,36 +65,32 @@ class CostLedger:
                 with open(ledger_path, "r", encoding="utf-8") as fh:
                     saved = json.load(fh)
                 self.state.update(saved)
-                self.state["max_cost_usd"] = max_cost_usd
+                self.state["max_calls"] = max_calls
             except Exception:
                 pass
 
-    def check_budget(self) -> None:
+    def check_quota(self) -> None:
         with self._lock:
-            if self.state["spent_usd"] >= self.max_cost_usd:
-                self._persist_locked(status="PAUSED_NEEDS_BUDGET")
-                raise BudgetExhaustedError(
-                    f"Reached budget cap ${self.state['spent_usd']:.4f} >= ${self.max_cost_usd:.2f}",
-                    spent_usd=self.state["spent_usd"],
-                    max_cost_usd=self.max_cost_usd,
+            if self.state["api_calls"] >= self.max_calls:
+                self._persist_locked(status="PAUSED_QUOTA_REACHED")
+                raise QuotaExhaustedError(
+                    f"Reached API call cap {self.state['api_calls']} >= {self.max_calls}",
+                    used_calls=self.state["api_calls"],
+                    max_calls=self.max_calls,
                     reason="cap_reached",
                 )
 
-    def record_call(self, model: str, usage: dict[str, Any]) -> float:
-        cost = float(usage.get("cost") or 0.0)
+    def record_call(self, model: str, usage: dict[str, Any]) -> int:
         ptok = int(usage.get("prompt_tokens") or 0)
         ctok = int(usage.get("completion_tokens") or 0)
         with self._lock:
-            self.state["spent_usd"] = round(self.state["spent_usd"] + cost, 8)
             self.state["api_calls"] += 1
             self.state["prompt_tokens"] += ptok
             self.state["completion_tokens"] += ctok
-            pm = self.state["per_model_usd"]
-            pm[model] = round(pm.get(model, 0.0) + cost, 8)
             pc = self.state["per_model_calls"]
             pc[model] = pc.get(model, 0) + 1
             self._persist_locked()
-        return cost
+        return ptok + ctok
 
     def mark_session_done(self) -> None:
         with self._lock:
@@ -127,8 +121,7 @@ def mcp_tools_to_openai_schema(mcp_tools: list[dict[str, Any]]) -> list[dict[str
     out = []
     for t in mcp_tools:
         schema = dict(t.get("inputSchema") or {"type": "object", "properties": {}})
-        # Strip non-standard keys that strict providers dislike
-        schema.pop("$schema", None)
+        schema.pop("\x24schema", None)
         schema.pop("additionalProperties", None)
         if "type" not in schema:
             schema["type"] = "object"
@@ -150,12 +143,12 @@ def call_openrouter_turn(
     model: str,
     messages: list[dict[str, Any]],
     tools: list[dict[str, Any]],
-    ledger: CostLedger,
+    ledger: QuotaLedger,
     max_tokens: int = 700,
     timeout: float = 45.0,
 ) -> dict[str, Any]:
-    """Execute one OpenRouter chat/completions turn with tool definitions, retries, and 402 detection."""
-    ledger.check_budget()
+    """Execute one OpenRouter chat/completions turn with tool definitions and retries."""
+    ledger.check_quota()
     body: dict[str, Any] = {
         "model": model,
         "messages": messages,
@@ -189,12 +182,12 @@ def call_openrouter_turn(
                 err_obj = data["error"]
                 code = int(err_obj.get("code") or 0)
                 msg_str = str(err_obj.get("message") or err_obj)
-                if code == 402 or "insufficient" in msg_str.lower() or "credit" in msg_str.lower():
-                    ledger.mark_status("PAUSED_NEEDS_BUDGET", {"pause_reason": msg_str})
-                    raise BudgetExhaustedError(
-                        f"OpenRouter HTTP 402 / Insufficient credits: {msg_str}",
-                        spent_usd=ledger.state["spent_usd"],
-                        max_cost_usd=ledger.max_cost_usd,
+                if code == 402 or "insufficient" in msg_str.lower():
+                    ledger.mark_status("PAUSED_QUOTA_REACHED", {"pause_reason": msg_str})
+                    raise QuotaExhaustedError(
+                        f"OpenRouter HTTP 402: {msg_str}",
+                        used_calls=ledger.state["api_calls"],
+                        max_calls=ledger.max_calls,
                         reason="http_402",
                     )
                 last_err = f"APIError({code}): {msg_str}"
@@ -202,17 +195,17 @@ def call_openrouter_turn(
                 continue
 
             usage = data.get("usage") or {}
-            cost = ledger.record_call(model, usage)
+            total_tok = ledger.record_call(model, usage)
             choice = (data.get("choices") or [{}])[0]
             msg = choice.get("message") or {}
             return {
                 "message": msg,
                 "usage": usage,
-                "cost_usd": cost,
+                "total_tokens": total_tok,
                 "latency_s": round(dt, 4),
                 "error": None,
             }
-        except BudgetExhaustedError:
+        except QuotaExhaustedError:
             raise
         except urllib.error.HTTPError as he:
             body_txt = ""
@@ -221,11 +214,11 @@ def call_openrouter_turn(
             except Exception:
                 pass
             if he.code == 402 or "insufficient" in body_txt.lower():
-                ledger.mark_status("PAUSED_NEEDS_BUDGET", {"pause_reason": f"HTTP 402: {body_txt}"})
-                raise BudgetExhaustedError(
+                ledger.mark_status("PAUSED_QUOTA_REACHED", {"pause_reason": f"HTTP 402: {body_txt}"})
+                raise QuotaExhaustedError(
                     f"OpenRouter HTTP 402: {body_txt}",
-                    spent_usd=ledger.state["spent_usd"],
-                    max_cost_usd=ledger.max_cost_usd,
+                    used_calls=ledger.state["api_calls"],
+                    max_calls=ledger.max_calls,
                     reason="http_402",
                 )
             last_err = f"HTTPError {he.code}: {body_txt}"
@@ -237,7 +230,7 @@ def call_openrouter_turn(
             last_err = f"{type(exc).__name__}: {exc}"
             time.sleep(1.2 * (attempt + 1))
 
-    return {"message": {}, "usage": {}, "cost_usd": 0.0, "latency_s": 0.0, "error": last_err}
+    return {"message": {}, "usage": {}, "total_tokens": 0, "latency_s": 0.0, "error": last_err}
 
 
 SYSTEM_PROMPT = (
@@ -254,7 +247,7 @@ def run_agent_episode(
     model_family: str,
     user_prompt: str,
     harness: Any,
-    ledger: CostLedger,
+    ledger: QuotaLedger,
     max_turns: int = 6,
 ) -> dict[str, Any]:
     """Run a full multi-turn autonomous MCP coding session with a real OpenRouter model."""
@@ -268,7 +261,6 @@ def run_agent_episode(
     ]
 
     turn_logs: list[dict[str, Any]] = []
-    total_cost = 0.0
     total_prompt_tok = 0
     total_comp_tok = 0
     final_text = ""
@@ -277,7 +269,6 @@ def run_agent_episode(
     for turn_idx in range(max_turns):
         res = call_openrouter_turn(api_key, model, messages, oai_tools, ledger)
         if res["error"] and turn_idx == 0 and model_family in FALLBACK_MODELS:
-            # Automatic vendor-internal fallback if primary endpoint transiently fails
             alt = FALLBACK_MODELS[model_family]
             if alt != model:
                 model = alt
@@ -287,7 +278,6 @@ def run_agent_episode(
             had_error = res["error"]
             break
 
-        total_cost += res["cost_usd"]
         u = res["usage"]
         total_prompt_tok += int(u.get("prompt_tokens") or 0)
         total_comp_tok += int(u.get("completion_tokens") or 0)
@@ -296,7 +286,6 @@ def run_agent_episode(
         tcalls = msg.get("tool_calls") or []
         content_txt = msg.get("content") or ""
 
-        # Append assistant message (preserving reasoning_details for Gemini 4 multi-turn tool calls)
         asst_msg: dict[str, Any] = {"role": "assistant", "content": content_txt}
         if tcalls:
             asst_msg["tool_calls"] = tcalls
@@ -310,12 +299,11 @@ def run_agent_episode(
             turn_logs.append({
                 "turn": turn_idx + 1,
                 "latency_s": res["latency_s"],
-                "cost_usd": res["cost_usd"],
                 "tool_calls": [],
             })
             break
 
-        for tc in tcalls[:6]:  # cap parallel calls per turn for safety
+        for tc in tcalls[:6]:
             tc_id = tc.get("id") or f"call_{turn_idx}_{len(executed_calls)}"
             fn = tc.get("function") or {}
             tname = fn.get("name") or ""
@@ -339,7 +327,6 @@ def run_agent_episode(
         turn_logs.append({
             "turn": turn_idx + 1,
             "latency_s": res["latency_s"],
-            "cost_usd": res["cost_usd"],
             "tool_calls": executed_calls,
         })
 
@@ -348,7 +335,6 @@ def run_agent_episode(
         "model_slug": model,
         "turns": len(turn_logs),
         "turn_logs": turn_logs,
-        "cost_usd": round(total_cost, 6),
         "prompt_tokens": total_prompt_tok,
         "completion_tokens": total_comp_tok,
         "final_text": (final_text or "")[:300],

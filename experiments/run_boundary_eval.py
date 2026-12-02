@@ -131,7 +131,7 @@ def main() -> None:
         ),
     ]
 
-    out_path = os.path.join(P2_ROOT, "benchmarks", "series_g_boundary.json")
+    out_path = os.path.join(P2_ROOT, "results", "series_g_boundary.json")
     with open(out_path, "w", encoding="utf-8") as fh:
         json.dump({"threshold_1pct": 0.821, "cases": cases}, fh, indent=2)
         fh.write("\n")

@@ -1,0 +1,13 @@
+{
+  "frozen_at_utc": "2026-12-01T23:19:40Z",
+  "combined_detector_sha256": "93b86b389af92e71814d43da78ac923d631789abc13c1b290fbbdd1ad05b5058",
+  "files": {
+    "lota_mcp/detectors.py": "470fc668afbf312bff860b8700c57f18ca5b3e824dc6db8fb41ffae6e9684663",
+    "lota_mcp/os_sensor.py": "6042f6441c43bf4ad10c13089ece1763b86d4c208d351304cea50d434b00da82",
+    "lota_mcp/mcp_servers.py": "c798d1f7b17c3e4e92a202532ce90af788a44dcc10b2ef0f3d29b8d487495d68",
+    "lota_mcp/adaptive_semantic_gate.py": "8a159dde0f253c31dd8478dfa63cd61eb4448224ee79367179005cbbba4ddf1a",
+    "lota_mcp/prompt_guard.py": "b0afd00bd94d903d85aa14cc0b481ff9dd07cd24fc1c00e59617b6f90cac61a6",
+    "lota_mcp/sota_baselines.py": "aadd9303510d31780dc3a42b86abc5e608fa3ce853f56b53a536bf4e9f9940e3"
+  },
+  "policy": "Pre-registered frozen detector code; zero edits permitted during or after Series S."
+}

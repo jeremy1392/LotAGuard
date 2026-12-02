@@ -1,3 +1,3 @@
-"""LotAGuard: Bridging the MCP-to-Kernel Semantic Gap to Detect Hijacked Autonomous Coding Agents."""
+"""LotAGuard: Enforcing MCP-to-Kernel Capability Boundaries on Autonomous AI Coding Agents."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
